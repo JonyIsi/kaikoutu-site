@@ -1,0 +1,170 @@
+:root {
+  --unit: clamp(10px, min(1vw, 1.5svh), 16px);
+  --ink: #0a0c0c;
+  --mint: #bcf7ba;
+  font: 500 var(--unit)/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: #dff4ff url(meadow.webp) center / 100% 100% no-repeat;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 4.6vw 1.5rem;
+}
+a,button { color: inherit; text-decoration: none; display: inline-flex; align-items: center }
+button { font: inherit; padding: 0; background: transparent; border: 0; cursor: pointer }
+button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+:focus-visible { outline: 3px solid #177345; outline-offset: 4px; border-radius: 4px }
+[hidden],.symbols,#error:empty { display: none }
+::selection { background: #a8eca6; color: #111 }
+svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+header,footer,nav,.brand,.controls { display: flex; align-items: center }
+header,footer { justify-content: space-between }
+.brand { gap: 1.4rem; font-weight: 850; font-size: 2.65rem; letter-spacing: -.045em }
+.brand img { width: 4.25rem; height: auto }
+nav { gap: 3.6rem; font-size: 1.62rem; font-weight: 600 }
+nav a,nav button { min-height: 42px; gap: .13em }
+nav svg { width: 1em; height: 1em }
+nav a:hover,nav button:hover { text-decoration: underline; text-underline-offset: .32em }
+main { margin: auto 0; padding: 3.8rem 0 10.8rem; text-align: center }
+h1,p { margin: 0 }
+h1 { font-size: 5.26rem; line-height: 1.25; font-weight: 850; letter-spacing: .011em; -webkit-text-stroke: .034em; text-wrap: balance }
+em { position: relative; font-style: normal; white-space: nowrap }
+em svg { position: absolute; bottom: -.26em; left: 0; width: 100%; height: .29em }
+.sub { margin: 2.4rem 0 7.45rem; font-size: 2.04rem; color: #252b2a; font-weight: 400; letter-spacing: .075em }
+.reader {
+  position: relative;
+  width: 67rem;
+  max-width: 100%;
+  margin: auto;
+  background: #fff;
+  border-radius: 3rem;
+  box-shadow: 0 1rem 3rem #265e4326, 0 .2rem 1.7rem #3c982d1c;
+  padding: 2.7rem 4.2rem 2.4rem;
+  text-align: left;
+}
+.bunny {
+  position: absolute;
+  top: 0;
+  right: 5.1%;
+  width: 14.5%;
+  height: auto;
+  transform: translateY(-91%);
+  transform-origin: center 90%;
+  pointer-events: none;
+}
+#sentence { font: 400 3.74rem/1.27 Georgia,"Times New Roman",serif; min-height: 2.5em; color: #080808; letter-spacing: -.02em }
+.word { cursor: help; position: relative; border-radius: .09em; padding-bottom: .015em }
+.word:is(.marked,:hover,:focus-visible) {
+  background: var(--mint);
+  box-shadow: 0 0 0 .06em var(--mint);
+}
+
+.cursor { position: absolute; width: .63em; height: .8em; right: .18em; bottom: -.72em; pointer-events: none; stroke: white; fill: black; stroke-width: 1.6; z-index: 1 }
+.reader.engaged .cursor { display: none }
+#meaning { margin: 1.45rem 0 0; font-size: max(16px, 1.6rem); color: #3c4942 }
+#error { margin: 1rem 0 0; color: #a23d14; font-size: max(14px, 1rem) }
+#definition {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -100%);
+  font-size: max(14px,1.16rem);
+  background: #151918;
+  color: #fff;
+  border-radius: 14px;
+  padding: .65em 1em;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  pointer-events: none;
+}
+#definition span:first-child { color: var(--mint); font-family: Arial, sans-serif }
+.controls { font-size: 1.77rem; margin-top: 2.6rem; font-weight: 500 }
+.controls button { min-height: 44px; gap: 1.16rem; transition: color .16s }
+.controls button:hover,.controls button[aria-expanded=true] { color: #136734 }
+.disc { display: grid; place-items: center; width: 3.55rem; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: #fff; transition: transform .18s }
+#play:hover .disc { transform: scale(1.08) }
+.playing .disc svg { display: none }
+.playing .disc::after { content: ""; background: white; width: 34%; height: 34%; border-radius: 18% }
+.disc svg { fill: currentColor; stroke: none; width: 52%; height: 52% }
+#show::before { content: ""; height: 1.2em; width: 1px; background: #bec1bf; margin: 0 1.85rem 0 3rem }
+#next { margin-left: auto }
+footer,footer nav { font-size: max(14px,1.4rem); font-weight: 600; gap: 3rem }
+footer { text-shadow: 0 0 8px #f6ffce }
+dialog {
+  position: fixed;
+  border: 0;
+  padding: clamp(24px,4vw,48px);
+  width: min(560px,92vw);
+  max-height: 85svh;
+  border-radius: 28px;
+  color: inherit;
+  box-shadow: 0 8px 48px #11271e26;
+  font-size: 16px;
+  line-height: 1.8;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #0c292645; backdrop-filter: blur(6px) }
+dialog form { float: right }
+dialog button { background: #f0f3f0; border-radius: 50%; padding: 8px }
+dialog :is(h3,summary) { font-size: 17px; font-weight: 650 }
+dialog h2 { font-size: 26px; margin: 0 0 20px; line-height: 1.45 }
+dialog h3 { margin: 18px 0 3px }
+dialog p { color: #424944; font-weight: 400 }
+dialog a { text-decoration: underline; text-underline-offset: .2em; color: #136734 }
+details { border-top: 1px solid #e0e6e2; padding: 14px 0 }
+details p { margin-top: 8px }
+summary { cursor: pointer }
+summary::marker { color: #418954 }
+kbd { font-size: .94em }
+@media (prefers-reduced-motion: no-preference) {
+  .playing .bunny { animation: listen 1.4s ease-in-out infinite }
+  @keyframes listen {
+    0%,100% { transform: translateY(-91%) }
+    35% { transform: translateY(-94%) rotate(-4deg) }
+    70% { transform: translateY(-91%) rotate(2deg) }
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  body { background-size: max(100%, 95svh) 100% }
+  main { padding-bottom: 12rem }
+}
+@media (max-width: 760px) {
+  .cursor { display: none }
+  body { padding: 18px 5vw; background-size: max(100%, 84svh) 100% }
+  .brand { gap: 8px; font-size: 21px }
+  .brand img { width: 34px }
+  nav { font-size: 14px; gap: 4vw }
+  main { padding: 6rem 0 10rem }
+  h1 { font-size: clamp(36px,10.9vw,52px); letter-spacing: -.035em; line-height: 1.3 }
+  h1 span { display: block }
+  .sub { font-size: clamp(13px,3.66vw,17px); margin: 25px 0 90px; letter-spacing: 0 }
+  .reader { width: min(100%,520px); padding: 25px 6vw 17px; border-radius: 27px }
+  .bunny { width: 86px; right: 7% }
+  #sentence { font-size: clamp(24px,7.15vw,34px); min-height: 3.75em; text-wrap: balance; letter-spacing: -.025em }
+  .controls { font-size: clamp(13px,3.6vw,17px); margin-top: 20px }
+  .controls button { gap: .4em }
+  .disc { width: 2em }
+  #show::before { margin: 0 2vw 0 3.5vw }
+  footer,footer nav { font-size: 13px; gap: 20px }
+}
+@media (max-width: 430px) {
+  .brand { font-size: 19px; gap: 6px }
+  .brand img { width: 28px }
+  nav { font-size: 13px; gap: 3.3vw }
+  nav svg { width: .92em; height: .92em }
+  main { padding-top: 32px }
+  .sub { font-weight: 500 }
+}
+@media (max-width: 360px) {
+  nav { gap: 10px; font-size: 12px }
+  .reader { padding-inline: 16px }
+  .sub { font-size: 12px }
+  .controls { font-size: 12px }
+}
+@media (max-height: 680px) and (max-width: 430px) {
+  main { padding: 20px 0 60px }
+  .sub { margin-bottom: 80px }
+}

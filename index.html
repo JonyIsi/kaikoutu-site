@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>开口兔 · 英文划词朗读、查词与翻译 | Chrome 扩展</title>
+  <meta name="description" content="选中网页上的英文，开口兔读给你听。悬停查音标和词义，一键翻译整段。来听听开口兔的英文例句，了解 Chrome 扩展的用法。">
+  <meta name="theme-color" content="#c5eaff">
+  <link rel="icon" href="icon.png">
+  <link rel="preload" as="image" href="meadow.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol viewBox="0 0 24 24" id="external"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="translate"><path d="M1 5h13M7 2l1 3m3.5 0C10 10 7 14 2 17M4 8c1 3 3.5 6 6 7.5M12 22l5.2-13h.6L23 22m-9.3-4h7.6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="shuffle"><path d="M3 10a9 9 0 0 1 15.6-4L21 9m0-5v5h-5M21 14a9 9 0 0 1-15.6 4L3 15m0 5v-5h5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="close"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header>
+    <a class="brand" href="./"><img src="icon.png" width="48" height="48" alt="">开口兔</a>
+    <nav aria-label="网站导航">
+      <button data-dialog="guide">使用指南</button>
+      <button data-dialog="faq">常见问题</button>
+      <a href="https://x.com/JonyChen95" target="_blank" rel="noopener noreferrer">联系作者<svg aria-hidden="true"><use href="#external"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <h1>选中英文，<span>开口兔<em>读给你听<svg viewBox="0 0 322 24" preserveAspectRatio="none" aria-hidden="true">
+      <filter id="chalk" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".44" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <path d="M5 16Q75 -2 168 17Q251 -3 317 16" stroke="#62b834" filter="url(#chalk)" stroke-width="9"/>
+    </svg></em></span></h1>
+    <p class="sub">在 Chrome 里划词朗读、悬停查词，整段翻译。</p>
+    <section class="reader" aria-label="英文例句体验">
+      <img class="bunny" src="bunny.webp" width="488" height="436" alt="">
+      <svg class="cursor" viewBox="0 0 28 36" aria-hidden="true"><path d="M3 2 25 19 15 20 22 32 16 35 10 22 3 29Z"/></svg>
+      <p lang="en" id="sentence" aria-live="polite">Somewhere, something incredible is waiting to be known.</p>
+      <p id="meaning" hidden></p>
+      <div class="controls">
+        <button id="play"><span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg></span><span>试听朗读</span></button>
+        <button id="show" aria-expanded="false" aria-controls="meaning"><svg aria-hidden="true"><use href="#translate"/></svg><span>看译文</span></button>
+        <button id="next"><svg aria-hidden="true"><use href="#shuffle"/></svg>换一句</button>
+      </div>
+      <p id="error" role="status"></p>
+      <div id="definition" role="tooltip" hidden><span lang="en"></span> <span></span></div>
+    </section>
+  </main>
+  <footer>
+    <span>© 开口兔</span>
+    <nav aria-label="协议与政策">
+      <a href="terms/">用户协议</a>
+      <a href="privacy/">隐私政策</a>
+    </nav>
+  </footer>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <h2 id="guide-title">使用指南</h2>
+    <h3>在这里试一试</h3>
+    <p>点「试听朗读」听完整例句。把鼠标停在单词上，或轻点单词，查看音标和词义。点击每句中初始标绿的单词，还可以单独听发音。点「看译文」对照中文，再点「换一句」继续练习。</p>
+    <h3>用开口兔读网页</h3>
+    <p>安装扩展后，在普通网页点击开口兔图标，阅读并同意协议。用鼠标划选英文，松开就能听到朗读。按 <kbd>Esc</kbd> 随时停止。</p>
+    <h3>查词和翻译</h3>
+    <p>在选中的英文里悬停查词。想看整段的意思？把鼠标移到兔子上，点击「翻译」。</p>
+    <h3>调整声音</h3>
+    <p>点击工具栏的开口兔图标，调节语速和音量。展开「AI 朗读」可选择系统英文发音人并试听。</p>
+  </dialog>
+  <dialog id="faq" aria-labelledby="faq-title">
+    <form method="dialog"><button aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <h2 id="faq-title">常见问题</h2>
+    <details open><summary>在哪里获取扩展？</summary><p>开口兔适用于电脑端 Chrome 116 及以上版本。本站暂未提供安装链接，想了解发布进度，可以<a href="https://x.com/JonyChen95" target="_blank" rel="noopener noreferrer">联系作者</a>。</p></details>
+    <details><summary>为什么选中英文后没有声音？</summary><p>先在普通网页确认「划线自动朗读」已打开。安装前打开的网页需要刷新。浏览器内部页面和部分受限页面无法运行扩展。也可以在发音人设置里换一个英文声音试听。</p></details>
+    <details><summary>需要 API Key 吗？</summary><p>基本朗读、查词和默认翻译不需要。仅当你开启 DeepSeek AI 翻译时，才需自行配置 API Key，相关费用由你承担。</p></details>
+    <details><summary>朗读和翻译会联网吗？</summary><p>扩展的系统语音可能联网。可选的 Kokoro AI 朗读首次要下载模型，之后在本机合成多词语音。悬停查词和点击翻译会把相应单词或选文发给第三方服务。详见<a href="privacy/">隐私政策</a>。</p></details>
+    <details><summary>怎么临时关闭自动朗读？</summary><p>在菜单关闭「划线自动朗读」，或按 <kbd>Alt + Shift + R</kbd> 切换。Mac 上使用 <kbd>Option + Shift + R</kbd>。</p></details>
+  </dialog>
+</body>
+</html>
