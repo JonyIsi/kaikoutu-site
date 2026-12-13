@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>开口兔用户协议 · Terms of Use</title>
+<title>开口兔用户协议</title>
 <link rel="icon" href="../icon.png">
 <style>
 * { box-sizing: border-box }
 :root {
-  font: 16px/1.85 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   background: #fff;
   color: #303632;
   --ink: #161a17;
@@ -21,40 +21,47 @@ body { margin: 0; overflow-wrap: anywhere }
 ::selection { background: #bdf2c5; color: #131916 }
 a { color: var(--green); text-underline-offset: .22em }
 a:hover { color: #0b502d; text-decoration-thickness: 2px }
-a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 4px }
 header, footer, nav, .brand { display: flex; align-items: center }
 header, footer { justify-content: space-between; gap: 16px }
-header { margin: auto; width: min(1120px, 90%); padding: 20px 0 }
-nav { gap: clamp(16px, 3vw, 32px) }
+header { position: relative; z-index: 1; margin: auto; width: min(1120px, 90%); padding: 20px 0 }
+nav { margin-left: auto; gap: clamp(16px, 3vw, 32px) }
 nav a, .brand, footer a { text-decoration: none; line-height: 44px; color: var(--muted); font-size: 14px }
 .brand { gap: 10px; color: var(--ink); font-size: 19px; font-weight: 700 }
 nav a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px #8ee59b }
 main, footer { width: min(740px, 88%); margin: auto }
 main { padding: clamp(32px, 6vw, 80px) 0 52px }
-h1, h2, h3, strong { color: var(--ink) }
-h1, h2, h3 { text-wrap: balance; line-height: 1.35 }
-h1 { margin: 0; font-size: clamp(24px, 4vw, 40px); letter-spacing: -.035em }
-h1 + p { font-size: 14px; color: var(--muted); margin: 14px 0 0; text-wrap: balance }
-h2 { margin: 2.5rem 0 1.25rem; font-size: 15px; border-top: 1px solid var(--rule); padding-top: 24px; color: var(--green) }
-h2 a { float: right; font-weight: 500 }
-h3 { font-size: 21px; margin: 2.25rem 0 .9rem }
+h1, h2, strong { color: var(--ink); font-weight: 600 }
+h1, h2 { text-wrap: balance; letter-spacing: -.025em }
+h1 { margin: 0; font-size: 36px; line-height: 44px; letter-spacing: -.035em }
+h1 + p { font-size: 14px; line-height: 22px; color: var(--muted); margin: 12px 0 32px }
+h2 { font-size: 24px; line-height: 32px; margin: 40px 0 16px }
 p, ul { margin: 0 0 1.1rem }
 ul { padding-left: 1.3em }
 li { margin: .85rem 0; padding-left: .2em }
 li::marker { color: var(--green) }
 code { font-size: .9em; background: #f2f6f3; border-radius: 4px; padding: .08em .22em }
-section[lang=en] { line-height: 1.75 }
+#en:not(:target), main:has(#en:target) #zh { display: none }
+section { scroll-margin-top: 200px }
+details { position: relative; margin-left: 8px; font-size: 14px }
+summary, details a { display: flex; align-items: center; gap: 8px; cursor: pointer; border-radius: 10px; padding: 0 12px; height: 40px; color: var(--ink); text-decoration: none }
+summary { list-style: none; font-weight: 500 }
+summary::-webkit-details-marker { display: none }
+summary::after { content: ""; width: 6px; height: 6px; margin: -3px 3px 0 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
+details[open] summary::after { transform: rotate(225deg); margin-top: 3px }
+details[open] summary, summary:hover, details a:hover { background: #f3f6f3 }
+details div { position: absolute; right: 0; top: calc(100% + 6px); width: 150px; background: white; padding: 6px; border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 10px 32px #15281e14 }
+details a[aria-current] { color: var(--green); font-weight: 600 }
+details a[aria-current]::after { content: ""; margin-left: auto; width: 5px; height: 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) }
 footer { border-top: 1px solid var(--rule); padding: 22px 0 42px }
-@media (max-width: 540px) {
-  header { width: 88%; padding: 12px 0 }
-  .brand { gap: 6px; font-size: 16px }
+@media (max-width: 620px) {
+  header { width: 88%; padding: 14px 0 0; flex-wrap: wrap; gap: 8px }
+  .brand { gap: 7px; font-size: 17px }
   .brand img { width: 28px; height: 28px }
-  nav a { font-size: 13px }
-  h1, h1 + p { text-wrap: wrap }
-  h1 span, h1 + p span { display: block }
-  h1 span { margin-top: 5px; font-size: 19px; font-weight: 500; letter-spacing: -.02em }
-  .separator { display: none }
-  h2 { margin-top: 1.8rem }
+  details { margin-right: -10px }
+  nav { order: 1; width: 100%; gap: 24px; border-bottom: 1px solid var(--rule) }
+  h1 { font-size: 30px; line-height: 38px }
+  h2 { font-size: 22px; line-height: 30px; margin-top: 32px }
 }
 </style>
 </head>
@@ -62,52 +69,67 @@ footer { border-top: 1px solid var(--rule); padding: 22px 0 42px }
 <header>
   <a class="brand" href="../" aria-label="开口兔首页"><img src="../icon.png" width="34" height="34" alt="">开口兔</a>
   <nav aria-label="协议与政策">
-    <a href="../privacy/">隐私政策</a>
-    <a href="../terms/" aria-current="page">用户协议</a>
+    <a href="../privacy/" data-en="Privacy Policy">隐私政策</a>
+    <a href="../terms/" data-en="Terms of Use" aria-current="page">用户协议</a>
   </nav>
+  <details>
+    <summary aria-label="切换语言 / Language">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+        <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
+      </svg>
+      <span data-en="English">简体中文</span>
+    </summary>
+    <div>
+      <a href="#zh" lang="zh-CN">简体中文</a>
+      <a href="#en" lang="en">English</a>
+    </div>
+  </details>
 </header>
 <main>
-<h1>开口兔用户协议<span class="separator"> · </span><span lang="en">Terms of Use</span></h1>
-<p>更新于 2026 年 12 月 12 日<span class="separator"> · </span><span lang="en">Last updated December 12, 2026</span></p>
-<h2 id="zh">中文 <a href="#en" lang="en">English</a></h2>
+  <section id="zh" lang="zh-CN">
+    <h1>开口兔用户协议</h1>
+    <p>更新于 2026 年 12 月 12 日</p>
 <p>请在首次使用前阅读本协议及《隐私政策》。在欢迎页点击同意进入，即表示你同意本协议及隐私政策，并开启划词朗读。若不同意，请关闭欢迎页或卸载扩展。</p>
-<h3>使用范围和结果</h3>
+<h2>使用范围和结果</h2>
 <p>开口兔用于朗读网页上选中的英文，并提供选区内的查词和翻译。仅处理你有权使用并可交由相应服务处理的内容。在线发音人、查词和翻译可能向第三方发送文本，请避免选中机密、个人敏感信息或他人的私密内容。</p>
 <p>在适用法律允许的范围内，扩展按现状（AS IS）提供。系统语音、词典和翻译服务可能中断、变更或限流。开发者不保证免费接口持续可用，也不保证发音、释义或译文准确。请对照原文核实重要内容。本协议不排除法律规定不可放弃的权利。</p>
-<h3>可选功能与费用</h3>
+<h2>可选功能与费用</h2>
 <ul>
 <li><strong>AI 翻译</strong>。使用你自行申请的 DeepSeek API Key。连接测试会发出一次真实请求，测试和后续翻译都可能占用额度并产生费用。你负责保管密钥、遵守服务商条款并承担相关费用。请查阅 <a href="https://api-docs.deepseek.com/quick_start/pricing/" rel="noopener noreferrer" target="_blank">DeepSeek 计费说明</a>。清除本机密钥不会撤销服务商处的密钥或取消已发生的费用。</li>
 <li><strong>AI 朗读</strong>。开启后，浏览器会按需下载并缓存开源 Kokoro-82M 模型。单个模型文件约 92 MB（WASM q8）或 326 MB（WebGPU FP32）。切换推理方式或缓存失效时可能再次下载，累计流量和占用空间可能更大。请确认网络和存储条件适合，相关流量费用由你承担。设备不支持或模型合成失败时可回退到系统语音。</li>
 </ul>
-<h3>第三方组件</h3>
+<h2>第三方组件</h2>
 <p>各组件权利归其权利人，具体授权以随附许可及上游声明为准。</p>
 <ul>
 <li><a href="https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX" rel="noopener noreferrer" target="_blank">Kokoro-82M ONNX 模型</a>、Kokoro.js、Transformers.js 和 phonemizer 使用 Apache License 2.0。</li>
 <li>Microsoft 的 ONNX Runtime、Signalsmith Audio 的 Signalsmith Stretch 以及 <a href="https://reicon.dev/" rel="noopener noreferrer" target="_blank">Reicon 图标</a> 使用 MIT 许可证。</li>
 </ul>
-<h3>更新与联系</h3>
+<h2>更新与联系</h2>
 <p>协议变更将随扩展更新公布，并在本页标注日期。如有使用或协议问题，请使用 Chrome 应用商店商品页上的开发者联系方式，也可通过 <a href="https://x.com/JonyChen95" rel="noopener noreferrer" target="_blank">Jony 的 X 主页</a>联系。</p>
-<section lang="en">
-<h2 id="en">English <a href="#zh" lang="zh-CN">中文</a></h2>
+</section>
+  <section id="en" lang="en">
+    <h1>Terms of Use</h1>
+    <p>Last updated December 12, 2026</p>
 <p>Read these Terms and the Privacy Policy before first use. Accepting them on the welcome screen opens the menu and enables automatic reading. If you do not agree, close the welcome screen or uninstall the extension.</p>
-<h3>Use and accuracy</h3>
+<h2>Use and accuracy</h2>
 <p>开口兔 (Kaikoutu) reads selected English text on web pages and offers word lookup and translation within that selection. Only use content you are entitled to process and share with the relevant services. Online voices, lookups and translations may send text to third parties. Avoid selecting confidential text, sensitive personal information or other people’s private content.</p>
 <p>To the extent permitted by applicable law, the extension is provided AS IS. System voices, dictionaries and translation services may change, impose rate limits or become unavailable. The developer does not guarantee continued access to free APIs or the accuracy of pronunciation, definitions or translations. Check important results against the original text. These terms preserve all rights that cannot be waived under applicable law.</p>
-<h3>Optional features and costs</h3>
+<h2>Optional features and costs</h2>
 <ul>
 <li><strong>AI translation</strong>. Supply your own DeepSeek API key. The connection test sends a real request. Both testing and translation may use your quota and incur charges. You are responsible for protecting your key, complying with the provider’s terms and paying applicable fees. See <a href="https://api-docs.deepseek.com/quick_start/pricing/" rel="noopener noreferrer" target="_blank">DeepSeek pricing</a>. Clearing your local key does not revoke it at the provider or reverse existing charges.</li>
 <li><strong>AI reading</strong>. Enabling this feature downloads and caches open-source Kokoro-82M model data as needed. One model file is approximately 92 MB (WASM q8) or 326 MB (WebGPU FP32). Switching engines or restoring a missing cache may require further downloads, increasing total traffic and storage use. Check your network and available storage first. You are responsible for data charges. Unsupported devices and synthesis failures may fall back to system speech.</li>
 </ul>
-<h3>Third-party components</h3>
+<h2>Third-party components</h2>
 <p>Each component belongs to its respective rights holders. The accompanying licenses and upstream notices govern its use.</p>
 <ul>
 <li>The <a href="https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX" rel="noopener noreferrer" target="_blank">Kokoro-82M ONNX model</a>, Kokoro.js, Transformers.js and phonemizer use the Apache License 2.0.</li>
 <li>Microsoft’s ONNX Runtime, Signalsmith Audio’s Signalsmith Stretch and <a href="https://reicon.dev/" rel="noopener noreferrer" target="_blank">Reicon icons</a> use the MIT License.</li>
 </ul>
-<h3>Updates and contact</h3>
+<h2>Updates and contact</h2>
 <p>Changes will be published with extension updates and dated on this page. For questions about use or these terms, use the developer contact on the Chrome Web Store listing or <a href="https://x.com/JonyChen95" rel="noopener noreferrer" target="_blank">Jony’s X profile</a>.</p>
 </section>
 </main>
-<footer><a href="../">返回首页</a><a href="#top" lang="en">Back to top</a></footer>
+<footer><a href="../" data-en="Home">返回首页</a><a href="#zh" id="back" data-en="Back to top">回到顶部</a></footer>
+<script src="../language.js"></script>
 </body>
 </html>
