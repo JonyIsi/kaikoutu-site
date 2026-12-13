@@ -2,7 +2,7 @@
   --unit: clamp(10px, min(1vw, 1.5svh), 16px);
   --ink: #0a0c0c;
   --mint: #bcf7ba;
-  font: 500 var(--unit)/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font: 400 var(--unit)/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   color: var(--ink);
 }
 * { box-sizing: border-box }
@@ -24,12 +24,12 @@ svg { width: 1.3em; height: 1.3em; fill: none }
 header,footer,nav,.controls { display: flex; align-items: center }
 header { justify-content: flex-end }
 footer { justify-content: space-between }
-nav { gap: 28px; font-size: 14px; font-weight: 600 }
+nav { gap: 28px; font-size: 14px; font-weight: 500 }
 nav a,nav button { min-height: 42px }
 nav a:hover,nav button:hover { text-decoration: underline; text-underline-offset: .32em }
 main { margin: auto 0; padding: 3.8rem 0 10.8rem; text-align: center }
 h1,p { margin: 0 }
-h1 { font-size: clamp(36px, 4rem, 48px); line-height: 1.25; font-weight: 850; letter-spacing: .011em; -webkit-text-stroke: .034em; text-wrap: balance }
+h1 { font-size: clamp(36px, 4rem, 48px); line-height: 1.25; font-weight: 500; letter-spacing: .011em; text-wrap: balance }
 em { position: relative; font-style: normal; white-space: nowrap }
 em svg { stroke-linecap: round; position: absolute; bottom: -.26em; left: 0; width: 100%; height: .29em }
 .sub { margin: 20px 0 88px; font-size: clamp(16px, 1.5rem, 18px); color: #252b2a; font-weight: 400; letter-spacing: .075em }
@@ -91,7 +91,7 @@ em svg { stroke-linecap: round; position: absolute; bottom: -.26em; left: 0; wid
 .playing .disc .stop-icon { display: block }
 #show::before { content: ""; height: 1.2em; width: 1px; background: #bec1bf; margin: 0 16px 0 26px }
 #next { margin-left: auto }
-footer,footer nav { font-size: 13px; font-weight: 500; gap: 24px }
+footer,footer nav { font-size: 13px; font-weight: 400; gap: 24px }
 footer { text-shadow: 0 0 8px #f6ffce }
 dialog {
   position: fixed;
@@ -109,8 +109,8 @@ dialog {
 dialog::backdrop { background: #0c292645; backdrop-filter: blur(6px) }
 dialog form { float: right }
 dialog button { background: #f0f3f0; border-radius: 50%; padding: 8px }
-dialog :is(h3,summary) { font-size: 16px; font-weight: 600 }
-dialog h2 { font-size: 22px; margin: 0 0 20px; line-height: 1.45 }
+dialog :is(h3,summary) { font-size: 16px; font-weight: 500 }
+dialog h2 { font-size: 22px; font-weight: 500; margin: 0 0 20px; line-height: 1.45 }
 dialog h3 { margin: 18px 0 3px }
 dialog p { color: #424944; font-weight: 400 }
 dialog a { text-decoration: underline; text-underline-offset: .2em; color: #136734 }
@@ -153,7 +153,6 @@ kbd { font-size: .94em }
 @media (max-width: 430px) {
   nav { font-size: 13px; gap: 3.3vw }
   main { padding-top: 32px }
-  .sub { font-weight: 500 }
 }
 @media (max-width: 360px) {
   nav { gap: 10px; font-size: 12px }
