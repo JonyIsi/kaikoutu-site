@@ -82,8 +82,9 @@ em svg { stroke-linecap: round; position: absolute; bottom: -.26em; left: 0; wid
 .controls { font-size: 16px; margin-top: 22px; font-weight: 500 }
 .controls button { min-height: 44px; gap: 10px; transition: color .16s }
 .controls button:hover,.controls button[aria-expanded=true] { color: #136734 }
-.disc { display: grid; place-items: center; width: 2.25em; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: #fff; transition: transform .18s }
-#play:hover .disc { transform: scale(1.08) }
+.disc { display: grid; place-items: center; width: 2.25em; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: #fff; transition: transform .18s, background-color .16s, color .16s }
+#play:is(:hover, :focus-visible) { color: #006b5d }
+#play:is(:hover, :focus-visible) .disc { background: #8ee59b; color: inherit; transform: scale(1.08) }
 .disc svg { width: 52%; height: 52% }
 .disc .stop-icon { display: none; width: 42%; height: 42% }
 .playing .disc .play-icon { display: none }
