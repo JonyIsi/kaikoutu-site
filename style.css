@@ -87,9 +87,9 @@ h1 span { white-space: nowrap }
   z-index: -1;
 }
 @media screen and (forced-colors: none) {
-  .grass-ready { color: #fff }
-  .grass-ready :focus-visible { outline-color: currentColor }
-  .grass-ready .disc { background: #fff; color: #006b5d }
+  /* The canvas draws the glyphs. Keep the real controls for focus and hit testing. */
+  .grass-ready :is(#sentence, #meaning, .controls, #error) { opacity: 0 }
+  .grass-ready .disc { transition: none }
 }
 @media print, (forced-colors: active) {
   #grass { visibility: hidden }

@@ -70,9 +70,9 @@ async function drawWelcomeGrass(canvas, title) {
   return renderWelcomeGrass(canvas, maskCtx, inLight);
 }
 
-// The popup lights its lettering on the blades. The site uses the same
-// artwork as a background, with selectable content above the canvas.
-function renderWelcomeGrass(canvas, maskCtx, inLight, { target = canvas, bleed = 0 } = {}) {
+// Both surfaces use the same 720 × 378 artwork. The website supplies a live
+// lettering mask instead of a static SVG and forwards hit tests from the reader.
+function renderWelcomeGrass(canvas, maskCtx, inLight, { target = canvas, detail, bleed = 0, tailCenter } = {}) {
   const { width, height } = maskCtx.canvas;
   const mask = maskCtx.getImageData(0, 0, width, height).data;
   let seed = 329;
@@ -84,7 +84,6 @@ function renderWelcomeGrass(canvas, maskCtx, inLight, { target = canvas, bleed =
   const brush = crayonBrush(random);
   const blades = [];
   const tail = [];
-  const unlit = [{ start: 0, end: 1, lit: false }];
   // Constrain only the centres. The pointed ends can sway outside the bubble.
   for (let i = 0; i < 10800; i++) {
     const x = random() * width;
@@ -97,10 +96,9 @@ function renderWelcomeGrass(canvas, maskCtx, inLight, { target = canvas, bleed =
       angle: -.78 + .25 * Math.sin(x * .024 + y * .016) + (random() - .5) * .48,
       tint: (random() - .5) * 3,
     };
-    blade.sections = inLight ? bladeSections(blade, inLight) : unlit;
     // Row 303 still contains the body of the bubble. Move only the 48
     // rows below it, compensating for the leftward lean of the grass tips.
-    if (y >= 304) {
+    if (tailCenter && y >= 304) {
       const depth = (y - 304) / 48;
       tail.push({ blade, x: x + 14 * depth ** 2 });
     }
@@ -134,6 +132,13 @@ function renderWelcomeGrass(canvas, maskCtx, inLight, { target = canvas, bleed =
   const ctx = canvas.getContext('2d');
   let frame;
   let lastFrame = -Infinity;
+  // The fine strokes of the reader follow the same wind and pointer as the blades.
+  function bend(x, y, time, gust, wind = Math.sin(x * .014 + y * .009 - time * 2.1)) {
+    const ripple = Math.sin(y * .036 - x * .018 + time * 3);
+    const distance = (x - pointer.x) ** 2 + (y - pointer.y) ** 2;
+    return .14 * wind + .08 * ripple + gust * Math.exp(-distance / 4800);
+  }
+
   function paint(now) {
     if (!canvas.getClientRects().length) {
       reduced.onchange = null;
@@ -149,9 +154,7 @@ function renderWelcomeGrass(canvas, maskCtx, inLight, { target = canvas, bleed =
     for (const blade of blades) {
       const { x, y, length, thickness } = blade;
       const wind = Math.sin(x * .014 + y * .009 - time * 2.1);
-      const ripple = Math.sin(y * .036 - x * .018 + time * 3);
-      const distance = (x - pointer.x) ** 2 + (y - pointer.y) ** 2;
-      const angle = blade.angle + .14 * wind + .08 * ripple + gust * Math.exp(-distance / 4800);
+      const angle = blade.angle + bend(x, y, time, gust, wind);
       // Wind moves the patches of sunlight more slowly than the blades.
       const light = Math.sin(x * .018 + y * .026 + .7 * wind)
         + .75 * Math.sin(x * .032 - y * .017 + time * .72)
@@ -164,12 +167,20 @@ function renderWelcomeGrass(canvas, maskCtx, inLight, { target = canvas, bleed =
       ctx.setTransform(cos, sin, -sin, cos, x + bleed, y + bleed);
       for (const { start, end, lit } of blade.sections) {
         const color = lit ? 9 + Math.min(3, band) : band;
+        if (lit && detail) ctx.globalAlpha = .45;
         ctx.drawImage(brush, start * 48, color * 12, (end - start) * 48, 12,
           (start - .5) * length, -thickness / 2, (end - start) * length, thickness);
+        if (lit && detail) ctx.globalAlpha = 1;
       }
     }
     ctx.resetTransform();
     ctx.translate(bleed, bleed);
+    if (detail) {
+      ctx.globalAlpha = .89;
+      ctx.globalCompositeOperation = 'source-atop';
+      detail(ctx, (x, y) => bend(x, y, time, gust));
+      ctx.globalAlpha = 1;
+    }
     ctx.globalCompositeOperation = 'destination-out';
     ctx.drawImage(tooth, 0, 0);
     if (bleed) {
@@ -183,12 +194,18 @@ function renderWelcomeGrass(canvas, maskCtx, inLight, { target = canvas, bleed =
     cancelAnimationFrame(frame);
     if (!reduced.matches) frame = requestAnimationFrame(paint);
   };
+  function sample(light) {
+    // Keep the same blades as the reader reflows or changes examples.
+    if (tailCenter) {
+      const offset = tailCenter() - (213.433 * 2 - 68);
+      for (const { blade, x } of tail) blade.x = x + offset;
+    }
+    for (const blade of blades) blade.sections = bladeSections(blade, light);
+  }
+  sample(inLight);
   frame = requestAnimationFrame(paint);
-  return function moveTail(center) {
-    // Reposition just the original tail blades, keeping the rest of the
-    // field and wind continuous when the headline wraps or resizes.
-    const offset = center - (213.433 * 2 - 68);
-    for (const { blade, x } of tail) blade.x = x + offset;
+  return function updateLight(nextLight) {
+    sample(nextLight);
     if (reduced.matches) {
       cancelAnimationFrame(frame);
       lastFrame = -Infinity;
