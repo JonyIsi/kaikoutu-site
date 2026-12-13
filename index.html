@@ -11,7 +11,7 @@
   <script defer src="speech.js"></script>
   <script defer src="reader.js?v=2"></script>
   <script defer src="welcome.js?v=3"></script>
-  <script defer src="grass.js?v=4"></script>
+  <script defer src="grass.js?v=5"></script>
 </head>
 <body>
   <header>
@@ -23,13 +23,13 @@
   <main>
     <section class="reader" aria-label="英文例句体验">
       <canvas id="grass" width="720" height="378" aria-hidden="true"></canvas>
-      <svg class="cursor" aria-hidden="true"><use href="reicon.svg#cursor-filled"/></svg>
+      <svg class="cursor" aria-hidden="true"><use href="reicon.svg?v=4#cursor-filled"/></svg>
       <p lang="en" id="sentence" aria-live="polite">Somewhere, something incredible is waiting to be known.</p>
       <p id="meaning" hidden></p>
       <div class="controls">
-        <button id="play"><span class="disc"><svg class="play-icon" aria-hidden="true"><use href="reicon.svg#play-filled"/></svg><svg class="stop-icon" aria-hidden="true"><use href="reicon.svg#stop-filled"/></svg></span><span>试听朗读</span></button>
-        <button id="show" aria-expanded="false" aria-controls="meaning"><svg aria-hidden="true"><use href="reicon.svg#language"/></svg><span>看译文</span></button>
-        <button id="next"><svg aria-hidden="true"><use href="reicon.svg#refresh2"/></svg><span>换一句</span></button>
+        <button id="play"><span class="disc"><svg class="play-icon" aria-hidden="true"><use href="reicon.svg?v=4#play-filled"/></svg><svg class="stop-icon" aria-hidden="true"><use href="reicon.svg?v=4#stop-filled"/></svg></span><span>试听朗读</span></button>
+        <button id="show" aria-expanded="false" aria-controls="meaning"><svg aria-hidden="true"><use href="reicon.svg?v=4#language"/></svg><span>看译文</span></button>
+        <button id="next"><svg aria-hidden="true"><use href="reicon.svg?v=4#refresh2"/></svg><span>换一句</span></button>
       </div>
       <p id="error" role="status"></p>
       <div id="definition" role="tooltip" hidden><span lang="en"></span> <span></span></div>

@@ -14,8 +14,9 @@ async function drawReaderGrass() {
   canvas.style.height = canvas.height / height * 100 + '%';
   const bubble = new Image();
   bubble.src = 'art/welcome-bubble.svg';
+  const sprite = reader.querySelector('.controls use').href.baseVal.split('#')[0];
   const [source] = await Promise.all([
-    fetch('reicon.svg').then(response => {
+    fetch(sprite).then(response => {
       if (!response.ok) throw new Error('Reader icons unavailable');
       return response.text();
     }),
@@ -76,11 +77,14 @@ async function drawReaderGrass() {
     ctx.scale(box.width / 24, box.height / 24);
     for (const path of icons.getElementById(id).querySelectorAll('path')) {
       const shape = new Path2D(path.getAttribute('d'));
-      if (path.hasAttribute('stroke')) {
-        ctx.lineWidth = Number(path.getAttribute('stroke-width'));
+      // The language icon has filled paths with a shared outline on the group.
+      if (path.getAttribute('fill') !== 'none') ctx.fill(shape, path.getAttribute('fill-rule') || 'nonzero');
+      const stroke = path.closest('[stroke]');
+      if (stroke) {
+        ctx.lineWidth = Number(stroke.getAttribute('stroke-width'));
         ctx.lineCap = ctx.lineJoin = 'round';
         ctx.stroke(shape);
-      } else ctx.fill(shape, path.getAttribute('fill-rule') || 'nonzero');
+      }
     }
     ctx.restore();
   }
