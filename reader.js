@@ -1,4 +1,4 @@
-// All four readings are pre-rendered with the extension's Kokoro Heart voice.
+// Each full sentence is pre-rendered in one Kokoro af_heart call at speed 0.75.
 // Lookups only use the words in these examples; no selection leaves this page.
 const examples = [
   ['Somewhere, something incredible is waiting to be known.', 'incredible', '在某个地方，有件不可思议的事正等着我们去发现。'],
@@ -79,7 +79,7 @@ function stop() {
 function listen(name) {
   stop();
   error.textContent = '';
-  const clip = new Audio('audio/' + name + '.mp3');
+  const clip = new Audio('audio/' + name + '.mp3' + (typeof name === 'number' ? '?v=2' : ''));
   audio = clip;
   card.classList.add('playing', 'engaged');
   play.lastElementChild.textContent = '停止朗读';
