@@ -3,6 +3,7 @@
 async function drawReaderGrass() {
   const reader = document.querySelector('.reader');
   const canvas = reader.querySelector('#grass');
+  const play = reader.querySelector('#play');
   const mascot = document.querySelector('.mascot');
   // Keep the original coordinate system and reserve more than half the
   // longest stroke (56px) on each side, including during pointer gusts.
@@ -65,15 +66,7 @@ async function drawReaderGrass() {
     const id = svg.querySelector('use').href.baseVal.split('#')[1];
     ctx.save();
     ctx.translate(box.left - bounds.left, box.top - bounds.top);
-    if (svg.closest('.disc')) {
-      const active = svg.closest('button').matches(':hover, :focus-visible');
-      if (active) ctx.fillStyle = '#8ee59b';
-      ctx.beginPath();
-      ctx.arc(box.width / 2, box.height / 2, svg.parentElement.offsetWidth / 2, 0, Math.PI * 2);
-      ctx.fill();
-      if (active) ctx.fillStyle = '#006b5d';
-      else ctx.globalCompositeOperation = 'destination-out';
-    }
+    if (play.contains(svg)) ctx.fillStyle = getComputedStyle(play).color;
     ctx.scale(box.width / 24, box.height / 24);
     for (const path of icons.getElementById(id).querySelectorAll('path')) {
       const shape = new Path2D(path.getAttribute('d'));
@@ -105,8 +98,22 @@ async function drawReaderGrass() {
       const bottom = Math.round((box.bottom - bounds.top) * height / bounds.height);
       if (previous) previous.bottom = Math.round((previous.bottom + top) / 2);
       rows.push({ top: previous?.bottom || 0, bottom });
+      if (el.contains(play)) {
+        const pill = play.getBoundingClientRect();
+        ctx.save();
+        ctx.fillStyle = getComputedStyle(play).backgroundColor;
+        ctx.beginPath();
+        ctx.roundRect(pill.left - bounds.left, pill.top - bounds.top, pill.width, pill.height, pill.height / 2);
+        ctx.fill();
+        ctx.restore();
+      }
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) text(walker.currentNode, bounds);
+      ctx.save();
+      while (walker.nextNode()) {
+        ctx.fillStyle = play.contains(walker.currentNode) ? getComputedStyle(play).color : '#ffffea';
+        text(walker.currentNode, bounds);
+      }
+      ctx.restore();
       for (const svg of el.querySelectorAll('svg')) icon(svg, bounds);
       // Cast a single soft shadow from the buttons before adding the divider.
       // Keep it out of the mask used to colour the individual blades.
@@ -128,6 +135,7 @@ async function drawReaderGrass() {
     ctx.fillRect(box.left - bounds.left + parseFloat(divider.marginLeft),
       box.top - bounds.top + (box.height - size) / 2, 1, size);
     for (const el of reader.querySelectorAll('.marked, button:hover, button:focus-visible, [aria-expanded=true]')) {
+      if (el === play) continue;
       const box = (el.querySelector('span:last-child') || el).getBoundingClientRect();
       ctx.fillRect(box.left - bounds.left, box.bottom - bounds.top + 2, box.width, 2);
     }

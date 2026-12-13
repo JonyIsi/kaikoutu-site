@@ -101,7 +101,7 @@ h1 span { white-space: nowrap }
 @media screen and (forced-colors: none) {
   /* The canvas draws the glyphs. Keep the real controls for focus and hit testing. */
   .grass-ready :is(#sentence, #meaning, .controls, #error) { opacity: 0 }
-  .grass-ready .disc { transition: none }
+  .grass-ready #play { transition: none }
 }
 @media print, (forced-colors: active) {
   #grass { visibility: hidden }
@@ -129,15 +129,24 @@ h1 span { white-space: nowrap }
 #definition span:first-child { color: var(--mint); font-family: Arial, sans-serif }
 .controls { font-size: 18px; margin-top: 22px; font-weight: 500 }
 .controls button { min-height: 44px; gap: 10px; transition: color .16s }
-.controls button:is(:hover, [aria-expanded=true]) span:last-child { text-decoration: underline; text-underline-offset: .3em }
-.disc { display: grid; place-items: center; width: 2.25em; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: #fff; transition: transform .18s, background-color .16s, color .16s }
-#play:is(:hover, :focus-visible) .disc { background: #8ee59b; color: #006b5d; transform: scale(1.08) }
-.disc svg { width: 52%; height: 52% }
-.disc .stop-icon { display: none; width: 42%; height: 42% }
+.controls button:not(#play):is(:hover, [aria-expanded=true]) span:last-child { text-decoration: underline; text-underline-offset: .3em }
+#play {
+  margin-left: auto;
+  flex: none;
+  padding: 0 1.05em 0 .85em;
+  gap: .4em;
+  border-radius: 999px;
+  color: #006b5d;
+  background: #ffffea;
+  transition: background-color .16s;
+}
+#play:is(:hover, :focus-visible) { background: #8ee59b }
+.disc { display: grid; place-items: center; width: 1.2em; aspect-ratio: 1 }
+.disc svg { width: 100%; height: 100% }
+.disc .stop-icon { display: none; width: 82%; height: 82% }
 .playing .disc .play-icon { display: none }
 .playing .disc .stop-icon { display: block }
 #show::before { content: ""; height: 1.2em; width: 1px; background: currentColor; opacity: .65; margin: 0 16px 0 26px }
-#play { margin-left: auto }
 footer,footer nav { font-size: 11px; font-weight: 400; color: #999999; gap: 24px }
 dialog {
   position: fixed;
@@ -185,7 +194,7 @@ kbd { font-size: .94em }
   #meaning { font-size: 17px }
   .controls { font-size: clamp(14px,3.9vw,17px); margin-top: 20px }
   .controls button { gap: .4em }
-  .disc { width: 2em }
+  #play { padding-inline: .65em .8em; gap: .3em }
   #show::before { margin: 0 2vw 0 3.5vw }
   footer,footer nav { gap: 20px }
 }
