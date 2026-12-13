@@ -125,7 +125,7 @@ h1 span { white-space: nowrap }
 .playing .disc .play-icon { display: none }
 .playing .disc .stop-icon { display: block }
 #show::before { content: ""; height: 1.2em; width: 1px; background: currentColor; opacity: .65; margin: 0 16px 0 26px }
-#next { margin-left: auto }
+#play { margin-left: auto }
 footer,footer nav { font-size: 13px; font-weight: 400; gap: 24px }
 dialog {
   position: fixed;

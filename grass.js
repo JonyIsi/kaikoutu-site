@@ -95,6 +95,7 @@ async function drawReaderGrass() {
     ctx.clearRect(0, 0, width, height);
     ctx.scale(width / bounds.width, height / bounds.height);
     ctx.fillStyle = ctx.strokeStyle = '#ffffea';
+    pen.clearRect(0, 0, width, height);
     rows.length = 0;
     for (const el of reader.querySelectorAll('#sentence, #meaning, .controls, #error')) {
       if (!el.offsetHeight) continue;
@@ -107,6 +108,17 @@ async function drawReaderGrass() {
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) text(walker.currentNode, bounds);
       for (const svg of el.querySelectorAll('svg')) icon(svg, bounds);
+      // Cast a single soft shadow from the buttons before adding the divider.
+      // Keep it out of the mask used to colour the individual blades.
+      if (el.classList.contains('controls')) {
+        const scale = height / bounds.height;
+        pen.save();
+        pen.shadowColor = 'rgba(5, 48, 20, .42)';
+        pen.shadowBlur = 3 * scale;
+        pen.shadowOffsetY = scale;
+        pen.drawImage(mask, 0, top, width, bottom - top, 0, top, width, bottom - top);
+        pen.restore();
+      }
     }
     rows.at(-1).bottom = height;
     const show = reader.querySelector('#show');
@@ -119,8 +131,7 @@ async function drawReaderGrass() {
       const box = (el.querySelector('span:last-child') || el).getBoundingClientRect();
       ctx.fillRect(box.left - bounds.left, box.bottom - bounds.top + 2, box.width, 2);
     }
-    // Double the ink only inside the glyphs. Keep the original mask for the blades.
-    pen.clearRect(0, 0, width, height);
+    // Reinforce the fine strokes without changing the blade mask.
     pen.drawImage(mask, 0, 0);
     pen.drawImage(mask, 0, 0);
     const alpha = ctx.getImageData(0, 0, width, height).data;
