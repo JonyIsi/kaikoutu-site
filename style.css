@@ -50,6 +50,18 @@ h1 span { white-space: nowrap }
   .mascot g, .mascot path { transition: none }
 }
 .sub { margin: 18px 0 0; font-size: 18px; color: #252b2a; font-weight: 400; letter-spacing: 0; text-wrap: balance }
+.download {
+  margin-top: 28px;
+  padding: 0 28px;
+  min-height: 48px;
+  gap: 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+}
+.download:disabled { cursor: not-allowed }
 .reader {
   position: relative;
   isolation: isolate;
