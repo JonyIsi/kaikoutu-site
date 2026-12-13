@@ -34,7 +34,9 @@ header { position: relative; z-index: 1; margin: auto; width: min(1120px, 90%); 
 nav { margin-left: auto; gap: clamp(16px, 3vw, 32px) }
 nav a, .brand, footer a { text-decoration: none; line-height: 44px; color: var(--muted); font-size: 14px }
 .brand { gap: 10px; color: var(--ink); font-size: 19px; font-weight: 700 }
-nav a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px #8ee59b }
+header :focus-visible { outline-color: #444 }
+nav a, details a { color: #444 }
+nav a[aria-current], details a[aria-current] { color: #000; font-weight: 600 }
 main, footer { width: min(740px, 88%); margin: auto }
 main {
   padding: clamp(32px, 6vw, 80px) 0 52px;
@@ -57,15 +59,14 @@ code { font-size: .9em; background: #f2f6f3; border-radius: 4px; padding: .08em 
 #en:not(:target), main:has(#en:target) #zh { display: none }
 section { scroll-margin-top: 200px }
 details { position: relative; margin-left: 8px; font-size: 14px }
-summary, details a { display: flex; align-items: center; gap: 8px; cursor: pointer; border-radius: 10px; padding: 0 12px; height: 40px; color: var(--ink); text-decoration: none }
-summary { list-style: none; font-weight: 500 }
+summary, details a { display: flex; align-items: center; gap: 8px; cursor: pointer; border-radius: 10px; padding: 0 12px; height: 40px; text-decoration: none }
+summary { color: #000; list-style: none; font-weight: 500 }
 summary::-webkit-details-marker { display: none }
 details svg { width: 18px; height: 18px; flex: none }
 summary .chevron { width: 16px; height: 16px }
 details[open] .chevron { transform: rotate(180deg) }
-details[open] summary, summary:hover, details a:hover { background: #f3f6f3 }
-details div { position: absolute; right: 0; top: calc(100% + 6px); width: 150px; background: white; padding: 6px; border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 10px 32px #15281e14 }
-details a[aria-current] { color: var(--green); font-weight: 600 }
+details[open] summary, summary:hover, details a:hover { background: #f5f5f5 }
+details div { position: absolute; right: 0; top: calc(100% + 6px); width: 150px; background: white; padding: 6px; border: 1px solid #e8e8e8; border-radius: 16px; box-shadow: 0 10px 32px #00000014 }
 details a svg { display: none; margin-left: auto }
 details a[aria-current] svg { display: block }
 footer { border-top: 1px solid var(--rule); padding: 22px 0 42px }
@@ -74,7 +75,7 @@ footer { border-top: 1px solid var(--rule); padding: 22px 0 42px }
   .brand { gap: 7px; font-size: 17px }
   .brand img { width: 28px; height: 28px }
   details { margin-right: -10px }
-  nav { order: 1; width: 100%; gap: 24px; border-bottom: 1px solid var(--rule) }
+  nav { order: 1; width: 100%; gap: 24px; border-bottom: 1px solid #e8e8e8 }
 }
 </style>
 </head>
@@ -87,13 +88,13 @@ footer { border-top: 1px solid var(--rule); padding: 22px 0 42px }
   </nav>
   <details>
     <summary aria-label="切换语言 / Language">
-      <svg aria-hidden="true"><use href="../reicon.svg#globe"/></svg>
+      <svg aria-hidden="true"><use href="../reicon.svg?v=2#global"/></svg>
       <span data-en="English">简体中文</span>
-      <svg class="chevron" aria-hidden="true"><use href="../reicon.svg#chevron-down"/></svg>
+      <svg class="chevron" aria-hidden="true"><use href="../reicon.svg?v=2#arrow-down5"/></svg>
     </summary>
     <div>
-      <a href="#zh" lang="zh-CN">简体中文<svg aria-hidden="true"><use href="../reicon.svg#check"/></svg></a>
-      <a href="#en" lang="en">English<svg aria-hidden="true"><use href="../reicon.svg#check"/></svg></a>
+      <a href="#zh" lang="zh-CN">简体中文<svg aria-hidden="true"><use href="../reicon.svg?v=2#tick-circle"/></svg></a>
+      <a href="#en" lang="en">English<svg aria-hidden="true"><use href="../reicon.svg?v=2#tick-circle"/></svg></a>
     </div>
   </details>
 </header>
