@@ -134,25 +134,30 @@ dialog {
   width: min(560px,92vw);
   max-height: 85svh;
   border-radius: 28px;
-  color: inherit;
-  box-shadow: 0 8px 48px #11271e26;
+  color: #111;
+  background: #fff;
+  box-shadow: 0 8px 48px #00000026;
   font-size: 15px;
+  font-weight: 400;
   line-height: 1.8;
   overscroll-behavior: contain;
 }
-dialog::backdrop { background: #0c292645; backdrop-filter: blur(6px) }
-dialog form { float: right }
-dialog button { background: #f0f3f0; border-radius: 50%; padding: 8px }
-dialog :is(h3,summary) { font-size: 16px; font-weight: 500 }
-dialog h2 { font-size: 22px; font-weight: 500; margin: 0 0 20px; line-height: 1.45 }
+dialog::backdrop { background: #0003; backdrop-filter: blur(6px) }
+dialog ::selection { background: #ddd; color: #111 }
+dialog :focus-visible { outline: 2px solid #555; outline-offset: 3px }
+dialog form { position: absolute; top: 20px; right: 20px }
+dialog button[aria-label] { background: #f3f3f3; border-radius: 50%; padding: 8px }
+dialog button svg { width: 20px; height: 20px }
+dialog :is(h3,summary) { font-size: 16px; font-weight: 400 }
+dialog h2 { font-size: 22px; font-weight: 500; margin: 0 40px 20px 0; line-height: 1.45 }
 dialog h3 { margin: 18px 0 3px }
-dialog p { color: #424944; font-weight: 400 }
-dialog a { text-decoration: underline; text-underline-offset: .2em; color: #136734 }
-details { border-top: 1px solid #e0e6e2; padding: 14px 0 }
+dialog p { color: #444 }
+dialog a { text-decoration: underline; text-underline-offset: .2em; color: #222 }
+details { border-top: 1px solid #e5e5e5; padding: 14px 0 }
 details p { margin-top: 8px }
 summary { cursor: pointer; display: flex; align-items: center; gap: 8px; list-style: none }
 summary::-webkit-details-marker { display: none }
-summary svg { flex: none; width: 1em; height: 1em; color: #418954; transform: rotate(-90deg) }
+summary svg { flex: none; width: 1.25em; height: 1.25em; transform: rotate(-90deg) }
 details[open] summary svg { transform: none }
 kbd { font-size: .94em }
 @media (max-width: 760px) {
