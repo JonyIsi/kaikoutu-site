@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>开口兔 · 英文划词朗读、查词与翻译 | Chrome 扩展</title>
   <meta name="description" content="选中网页上的英文，开口兔读给你听。悬停查音标和词义，一键翻译整段。来听听开口兔的英文例句，了解 Chrome 扩展的用法。">
-  <meta name="theme-color" content="#c5eaff">
+  <meta name="theme-color" content="#F8F8F6">
   <link rel="icon" href="icon.png">
-  <link rel="preload" as="image" href="meadow.webp">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
+  <script defer src="grass.js"></script>
   <script defer src="speech.js"></script>
   <script defer src="reader.js?v=2"></script>
 </head>
@@ -20,6 +20,19 @@
     </nav>
   </header>
   <main>
+    <section class="reader" aria-label="英文例句体验">
+      <canvas id="grass" aria-hidden="true"></canvas>
+      <svg class="cursor" aria-hidden="true"><use href="reicon.svg#cursor-filled"/></svg>
+      <p lang="en" id="sentence" aria-live="polite">Somewhere, something incredible is waiting to be known.</p>
+      <p id="meaning" hidden></p>
+      <div class="controls">
+        <button id="play"><span class="disc"><svg class="play-icon" aria-hidden="true"><use href="reicon.svg#play-filled"/></svg><svg class="stop-icon" aria-hidden="true"><use href="reicon.svg#stop-filled"/></svg></span><span>试听朗读</span></button>
+        <button id="show" aria-expanded="false" aria-controls="meaning"><svg aria-hidden="true"><use href="reicon.svg#language"/></svg><span>看译文</span></button>
+        <button id="next"><svg aria-hidden="true"><use href="reicon.svg#refresh2"/></svg>换一句</button>
+      </div>
+      <p id="error" role="status"></p>
+      <div id="definition" role="tooltip" hidden><span lang="en"></span> <span></span></div>
+    </section>
     <h1>选中英文，<span><svg class="mascot" aria-hidden="true" viewBox="0 0 550 398" fill="#8EE59B">
         <defs>
           <path id="ear" d="M0 54.8856C0 24.5731 24.5731 0 54.8856 0C90.22 0 116.348 32.9019 108.345 67.318L59.4141 277.719C56.2437 291.352 44.0945 301 30.0982 301C13.4754 301 0 287.525 0 270.902V54.8856Z"/>
@@ -55,18 +68,6 @@
         </g>
       </svg>开口兔读给你听</span></h1>
     <p class="sub">在 Chrome 里划词朗读、悬停查词，整段翻译。</p>
-    <section class="reader" aria-label="英文例句体验">
-      <svg class="cursor" aria-hidden="true"><use href="reicon.svg#cursor-filled"/></svg>
-      <p lang="en" id="sentence" aria-live="polite">Somewhere, something incredible is waiting to be known.</p>
-      <p id="meaning" hidden></p>
-      <div class="controls">
-        <button id="play"><span class="disc"><svg class="play-icon" aria-hidden="true"><use href="reicon.svg#play-filled"/></svg><svg class="stop-icon" aria-hidden="true"><use href="reicon.svg#stop-filled"/></svg></span><span>试听朗读</span></button>
-        <button id="show" aria-expanded="false" aria-controls="meaning"><svg aria-hidden="true"><use href="reicon.svg#language"/></svg><span>看译文</span></button>
-        <button id="next"><svg aria-hidden="true"><use href="reicon.svg#refresh2"/></svg>换一句</button>
-      </div>
-      <p id="error" role="status"></p>
-      <div id="definition" role="tooltip" hidden><span lang="en"></span> <span></span></div>
-    </section>
   </main>
   <footer>
     <span>© 开口兔</span>
