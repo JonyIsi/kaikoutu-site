@@ -113,8 +113,8 @@ async function drawReaderGrass() {
       if (el.classList.contains('controls')) {
         const scale = height / bounds.height;
         pen.save();
-        pen.shadowColor = 'rgba(5, 48, 20, .42)';
-        pen.shadowBlur = 3 * scale;
+        pen.shadowColor = 'rgba(5, 48, 20, .50)';
+        pen.shadowBlur = 6 * scale;
         pen.shadowOffsetY = scale;
         pen.drawImage(mask, 0, top, width, bottom - top, 0, top, width, bottom - top);
         pen.restore();
