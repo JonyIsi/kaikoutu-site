@@ -7,6 +7,12 @@
 <title>开口兔隐私政策</title>
 <link rel="icon" href="../icon.png">
 <style>
+@font-face {
+  font-family: "Inter Variable";
+  src: url(../fonts/inter-latin-wght-normal.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 * { box-sizing: border-box }
 :root {
   font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -30,15 +36,22 @@ nav a, .brand, footer a { text-decoration: none; line-height: 44px; color: var(-
 .brand { gap: 10px; color: var(--ink); font-size: 19px; font-weight: 700 }
 nav a[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px #8ee59b }
 main, footer { width: min(740px, 88%); margin: auto }
-main { padding: clamp(32px, 6vw, 80px) 0 52px }
-h1, h2, strong { color: var(--ink); font-weight: 600 }
-h1, h2 { text-wrap: balance; letter-spacing: -.025em }
-h1 { margin: 0; font-size: 36px; line-height: 44px; letter-spacing: -.035em }
+main {
+  padding: clamp(32px, 6vw, 80px) 0 52px;
+  --text: "Inter Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font: 16px/24px var(--text);
+  letter-spacing: -.2px;
+  color: #201d1d;
+}
+strong { font-weight: 600 }
+h1, h2 { font-family: "Aave Repro Variable", var(--text); font-weight: 500; text-wrap: balance; letter-spacing: -.4px }
+h1 { margin: 0; font-size: 24px; line-height: 36px }
 h1 + p { font-size: 14px; line-height: 22px; color: var(--muted); margin: 12px 0 32px }
-h2 { font-size: 24px; line-height: 32px; margin: 40px 0 16px }
-p, ul { margin: 0 0 1.1rem }
+h2 { font-size: 20px; line-height: 30px; margin: 32px 0 16px }
+p, ul { margin: 0 0 16px }
 ul { padding-left: 1.3em }
-li { margin: .85rem 0; padding-left: .2em }
+li { padding-left: .2em }
+li + li { margin-top: 12px }
 li::marker { color: var(--green) }
 code { font-size: .9em; background: #f2f6f3; border-radius: 4px; padding: .08em .22em }
 #en:not(:target), main:has(#en:target) #zh { display: none }
@@ -60,8 +73,6 @@ footer { border-top: 1px solid var(--rule); padding: 22px 0 42px }
   .brand img { width: 28px; height: 28px }
   details { margin-right: -10px }
   nav { order: 1; width: 100%; gap: 24px; border-bottom: 1px solid var(--rule) }
-  h1 { font-size: 30px; line-height: 38px }
-  h2 { font-size: 22px; line-height: 30px; margin-top: 32px }
 }
 </style>
 </head>
