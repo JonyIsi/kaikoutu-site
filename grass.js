@@ -1,123 +1,151 @@
-// The welcome page's crayon brush, adapted to the responsive reader bubble.
-(() => {
-  const canvas = document.getElementById('grass');
-  const reader = canvas.parentElement;
-  const ctx = canvas.getContext('2d');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const pointer = { x: 0, y: 0, time: -Infinity };
-  const colors = ['#196938', '#19773d', '#258638', '#439f3d', '#70b840',
-    '#99ca44', '#c3d94f', '#e8e863', '#fff08a'];
-  let seed = 329;
-  function random() {
-    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  }
+// The HTML remains selectable and owns hit testing. Its text and icons form
+// the light mask that the welcome page paints into the moving blades.
+async function projectReader() {
+  const reader = document.querySelector('.reader');
+  const canvas = reader.querySelector('#grass');
+  // Keep the original coordinate system and reserve more than half the
+  // longest stroke (56px) on each side, including during pointer gusts.
+  const { width, height } = canvas;
+  const bleed = 32;
+  canvas.width = width + bleed * 2;
+  canvas.height = height + bleed * 2;
+  canvas.style.width = canvas.width / width * 100 + '%';
+  canvas.style.height = canvas.height / height * 100 + '%';
+  const bubble = new Image();
+  bubble.src = 'art/welcome-bubble.svg';
+  const [source] = await Promise.all([
+    fetch('reicon.svg').then(r => r.text()), bubble.decode(), document.fonts.ready
+  ]);
+  const icons = new DOMParser().parseFromString(source, 'image/svg+xml');
+  const mask = document.createElement('canvas');
+  mask.width = width;
+  mask.height = height;
+  const ctx = mask.getContext('2d', { willReadFrequently: true });
 
-  // Cache the grain so it stays on each blade as it moves.
-  const brush = document.createElement('canvas');
-  brush.width = 48;
-  brush.height = 12 * colors.length;
-  const ink = brush.getContext('2d');
-  for (let x = 0; x < brush.width; x++) {
-    const radius = 5 * Math.sin(Math.PI * x / brush.width) ** .7;
-    for (let y = 0; y < 12; y++) {
-      if (Math.abs(y - 5.5) > radius + random() * 1.5 || random() < .14) continue;
-      ink.globalAlpha = .4 + .6 * random();
-      colors.forEach((color, index) => {
-        ink.fillStyle = color;
-        ink.fillRect(x, index * 12 + y, 1, 1);
-      });
+  const detail = document.createElement('canvas');
+  detail.width = width;
+  detail.height = height;
+  const pen = detail.getContext('2d');
+  const rows = [];
+
+  // A single wax stroke is broader than many of the UI glyphs. Reinforce
+  // their cores on the grass before the paper grain punches through. Each
+  // narrow strip bends in the same wind as its surrounding blades.
+  function fineStrokes(output, bend) {
+    for (const { top, bottom } of rows) {
+      const middle = (top + bottom) / 2;
+      for (let x = 0; x < width; x += 4) {
+        const offset = 4 * bend(x, middle);
+        output.drawImage(detail, x, top, 4, bottom - top, x, top + offset, 4, bottom - top);
+      }
     }
   }
 
-  const blades = [];
-  let scale, shape, frame, visible = false, last = -Infinity;
-  function layout() {
-    const bounds = canvas.getBoundingClientRect();
-    const css = getComputedStyle(reader, '::before');
-    const rim = -parseFloat(css.left);
-    const radius = parseFloat(css.borderTopLeftRadius);
-    const tip = parseFloat(css.getPropertyValue('--tip'));
-    const width = bounds.width - 32;
-    const height = bounds.height - 32 - tip;
-    scale = Math.min(devicePixelRatio, 2);
-    canvas.width = Math.round(bounds.width * scale);
-    canvas.height = Math.round(bounds.height * scale);
+  function text(node, bounds) {
+    const style = getComputedStyle(node.parentElement);
+    ctx.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+    ctx.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
+    ctx.textBaseline = 'middle';
+    const range = document.createRange();
+    for (const match of node.data.matchAll(/[\u3400-\u9fff]|[^\s\u3400-\u9fff]+/gu)) {
+      range.setStart(node, match.index);
+      range.setEnd(node, match.index + match[0].length);
+      const box = range.getBoundingClientRect();
+      if (!box.width) continue;
+      ctx.fillText(match[0], box.left - bounds.left, box.top - bounds.top + box.height / 2);
+    }
+  }
+
+  function icon(svg, bounds) {
+    const box = svg.getBoundingClientRect();
+    if (!box.width) return;
+    const id = svg.querySelector('use').href.baseVal.split('#')[1];
+    ctx.save();
+    ctx.translate(box.left - bounds.left, box.top - bounds.top);
+    if (svg.closest('.disc')) {
+      const active = svg.closest('button').matches(':hover, :focus-visible');
+      if (active) ctx.fillStyle = '#8ee59b';
+      ctx.beginPath();
+      ctx.arc(box.width / 2, box.height / 2, svg.parentElement.offsetWidth / 2, 0, Math.PI * 2);
+      ctx.fill();
+      if (active) ctx.fillStyle = '#006b5d';
+      else ctx.globalCompositeOperation = 'destination-out';
+    }
+    ctx.scale(box.width / 24, box.height / 24);
+    for (const path of icons.getElementById(id).querySelectorAll('path')) {
+      const shape = new Path2D(path.getAttribute('d'));
+      if (path.hasAttribute('stroke')) {
+        ctx.lineWidth = Number(path.getAttribute('stroke-width'));
+        ctx.lineCap = ctx.lineJoin = 'round';
+        ctx.stroke(shape);
+      } else ctx.fill(shape, path.getAttribute('fill-rule') || 'nonzero');
+    }
+    ctx.restore();
+  }
+
+  function lettering() {
+    const bounds = reader.getBoundingClientRect();
     ctx.resetTransform();
-
-    // Point the welcome bubble towards the rabbit on both title layouts.
-    const rabbit = document.querySelector('.mascot').getBoundingClientRect();
-    const x = Math.max(16 + radius + tip, rabbit.left + rabbit.width / 2 - bounds.left);
-    const y = 16 + height;
-    shape = new Path2D();
-    shape.roundRect(16, 16, width, height, radius);
-    shape.moveTo(x - 1.35 * tip, y - 1);
-    shape.bezierCurveTo(x - .48 * tip, y, x - .38 * tip, y + tip, x, y + tip);
-    shape.bezierCurveTo(x + .38 * tip, y + tip, x + .48 * tip, y, x + 1.35 * tip, y - 1);
-    shape.closePath();
-
-    // Skip strokes hidden behind the white panel.
-    const panel = new Path2D();
-    const inset = 16 + rim + 12;
-    panel.roundRect(inset, inset, bounds.width - 2 * inset, bounds.height - tip - 2 * inset, radius - rim - 12);
-    seed = 329;
-    blades.length = 0;
-    const size = Math.min(1, rim / 24);
-    const count = bounds.width * bounds.height / (17 * size * size);
-    for (let i = 0; i < count; i++) {
-      const u = random() * bounds.width;
-      const v = random() * bounds.height;
-      if (!ctx.isPointInPath(shape, u, v) || ctx.isPointInPath(panel, u, v)) continue;
-      blades.push({
-        x: u, y: v, length: (10 + random() * 18) * size, thickness: (1.5 + random() * 3.5) * size,
-        angle: -.78 + .25 * Math.sin(u * .048 + v * .032) + (random() - .5) * .48,
-        tint: (random() - .5) * 3 + 1.4 * Math.cos(u * .016 + v * .012)
-      });
+    ctx.clearRect(0, 0, width, height);
+    ctx.scale(width / bounds.width, height / bounds.height);
+    ctx.fillStyle = ctx.strokeStyle = '#ffffea';
+    rows.length = 0;
+    for (const el of reader.querySelectorAll('#sentence, #meaning, .controls, #error')) {
+      if (!el.offsetHeight) continue;
+      const box = el.getBoundingClientRect();
+      const previous = rows.at(-1);
+      const top = Math.round((box.top - bounds.top) * height / bounds.height);
+      const bottom = Math.round((box.bottom - bounds.top) * height / bounds.height);
+      if (previous) previous.bottom = Math.round((previous.bottom + top) / 2);
+      rows.push({ top: previous?.bottom || 0, bottom });
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) text(walker.currentNode, bounds);
+      for (const svg of el.querySelectorAll('svg')) icon(svg, bounds);
     }
-    restart();
-  }
-
-  function paint(now) {
-    if (visible && !reduced.matches) frame = requestAnimationFrame(paint);
-    if (now - last < 32) return;
-    last = now;
-    const time = now / 1000;
-    const gust = Math.exp((pointer.time - now) / 420);
-    ctx.resetTransform();
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.scale(scale, scale);
-    ctx.fillStyle = '#439f3d';
-    ctx.fill(shape);
-    for (const { x, y, angle, length, thickness, tint } of blades) {
-      const wind = Math.sin(x * .028 + y * .018 - time * 2.1);
-      const ripple = Math.sin(y * .072 - x * .036 + time * 3);
-      const distance = (x - pointer.x) ** 2 + (y - pointer.y) ** 2;
-      const tilt = angle + .14 * wind + .08 * ripple + gust * Math.exp(-distance / 1200);
-      const light = Math.sin(x * .036 + y * .052 + .7 * wind) + .75 * Math.sin(x * .064 - y * .034 + time * .72);
-      const band = Math.max(0, Math.min(8, Math.round(3.6 + light * 1.4 + tint)));
-      const cos = Math.cos(tilt) * scale;
-      const sin = Math.sin(tilt) * scale;
-      ctx.setTransform(cos, sin, -sin, cos, x * scale, y * scale);
-      ctx.drawImage(brush, 0, band * 12, 48, 12, -length / 2, -thickness / 2, length, thickness);
+    rows.at(-1).bottom = height;
+    const show = reader.querySelector('#show');
+    const divider = getComputedStyle(show, '::before');
+    const box = show.getBoundingClientRect();
+    const size = parseFloat(divider.height);
+    ctx.fillRect(box.left - bounds.left + parseFloat(divider.marginLeft),
+      box.top - bounds.top + (box.height - size) / 2, 1, size);
+    for (const el of reader.querySelectorAll('.marked, button:hover, button:focus-visible, [aria-expanded=true]')) {
+      const box = (el.querySelector('span:last-child') || el).getBoundingClientRect();
+      ctx.fillRect(box.left - bounds.left, box.bottom - bounds.top + 2, box.width, 2);
     }
+    pen.clearRect(0, 0, width, height);
+    pen.shadowColor = '#053014';
+    pen.shadowBlur = 7;
+    pen.drawImage(mask, 0, 0);
+    pen.shadowBlur = 2.5;
+    pen.drawImage(mask, 0, 0);
+    const alpha = ctx.getImageData(0, 0, width, height).data;
+    return (x, y) => x >= 0 && x < width && y >= 0 && y < height
+      && alpha[4 * (Math.floor(y) * width + Math.floor(x)) + 3] >= 128;
   }
 
-  function restart() {
-    cancelAnimationFrame(frame);
-    last = -Infinity;
-    if (visible && shape) paint(performance.now());
+  const buffer = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
+  // The popup is cropped by its window. Here only blade centres follow
+  // the rounded silhouette, with the original speech tail below it.
+  buffer.drawImage(bubble, -68, -316, 856, 668.084);
+  buffer.globalCompositeOperation = 'destination-in';
+  buffer.beginPath();
+  buffer.roundRect(0, 0, width, 304, 72);
+  buffer.rect(288, 300, 144, height - 300);
+  buffer.fill();
+  const refresh = renderWelcomeGrass(canvas, buffer, lettering(), { target: reader, detail: fineStrokes, bleed });
+  reader.classList.add('projected');
+  let pending;
+  function update() {
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(() => refresh(lettering()));
   }
-  reader.closest('main').addEventListener('pointermove', event => {
-    if (reduced.matches || !visible) return;
-    const rect = canvas.getBoundingClientRect();
-    pointer.x = event.clientX - rect.left;
-    pointer.y = event.clientY - rect.top;
-    pointer.time = performance.now();
+  new ResizeObserver(update).observe(reader);
+  new MutationObserver(update).observe(reader, {
+    subtree: true, childList: true, attributeFilter: ['class', 'hidden', 'aria-expanded']
   });
-  reduced.addEventListener('change', restart);
-  new ResizeObserver(layout).observe(canvas);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    restart();
-  }).observe(canvas);
-})();
+  for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
+    for (const button of reader.querySelectorAll('button')) button.addEventListener(event, update);
+  }
+}
+projectReader().catch(console.error);

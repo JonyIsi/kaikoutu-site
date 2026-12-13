@@ -7,10 +7,11 @@
   <meta name="description" content="选中网页上的英文，开口兔读给你听。悬停查音标和词义，一键翻译整段。来听听开口兔的英文例句，了解 Chrome 扩展的用法。">
   <meta name="theme-color" content="#F8F8F6">
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script defer src="grass.js"></script>
+  <link rel="stylesheet" href="style.css?v=8">
   <script defer src="speech.js"></script>
   <script defer src="reader.js?v=2"></script>
+  <script defer src="welcome.js"></script>
+  <script defer src="grass.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -21,14 +22,14 @@
   </header>
   <main>
     <section class="reader" aria-label="英文例句体验">
-      <canvas id="grass" aria-hidden="true"></canvas>
+      <canvas id="grass" width="720" height="378" aria-hidden="true"></canvas>
       <svg class="cursor" aria-hidden="true"><use href="reicon.svg#cursor-filled"/></svg>
       <p lang="en" id="sentence" aria-live="polite">Somewhere, something incredible is waiting to be known.</p>
       <p id="meaning" hidden></p>
       <div class="controls">
         <button id="play"><span class="disc"><svg class="play-icon" aria-hidden="true"><use href="reicon.svg#play-filled"/></svg><svg class="stop-icon" aria-hidden="true"><use href="reicon.svg#stop-filled"/></svg></span><span>试听朗读</span></button>
         <button id="show" aria-expanded="false" aria-controls="meaning"><svg aria-hidden="true"><use href="reicon.svg#language"/></svg><span>看译文</span></button>
-        <button id="next"><svg aria-hidden="true"><use href="reicon.svg#refresh2"/></svg>换一句</button>
+        <button id="next"><svg aria-hidden="true"><use href="reicon.svg#refresh2"/></svg><span>换一句</span></button>
       </div>
       <p id="error" role="status"></p>
       <div id="definition" role="tooltip" hidden><span lang="en"></span> <span></span></div>
