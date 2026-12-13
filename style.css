@@ -49,7 +49,7 @@ h1 span { white-space: nowrap }
 @media (prefers-reduced-motion: reduce) {
   .mascot g, .mascot path { transition: none }
 }
-.sub { margin: 18px 0 0; font-size: 18px; color: #252b2a; font-weight: 400; letter-spacing: 0; text-wrap: balance }
+.sub { margin: 18px 0 0; font-size: 18px; color: #999999; font-weight: 400; letter-spacing: 0; text-wrap: balance }
 .download {
   margin-top: 28px;
   padding: 0 28px;
@@ -86,20 +86,21 @@ h1 span { white-space: nowrap }
   pointer-events: none;
   z-index: -1;
 }
-/* Keep the original hit areas, accessible names and keyboard navigation. */
 @media screen and (forced-colors: none) {
-  .projected :is(#sentence, #meaning, .controls, #error) { opacity: 0 }
+  .grass-ready { color: #fff }
+  .grass-ready :focus-visible { outline-color: currentColor }
+  .grass-ready .disc { background: #fff; color: #006b5d }
 }
 @media print, (forced-colors: active) {
   #grass { visibility: hidden }
 }
-#sentence { font: 400 clamp(28px, 2.7rem, 32px)/1.32 Georgia,"Times New Roman",serif; text-wrap: balance; letter-spacing: -.02em }
+#sentence { font: 400 clamp(32px, 3.1rem, 36px)/1.32 Georgia,"Times New Roman",serif; text-wrap: balance; letter-spacing: -.02em }
 .word { cursor: help; position: relative; border-radius: .09em }
-.word:is(.marked,:hover,:focus-visible) { background: var(--mint) }
-.cursor { position: absolute; width: .95em; height: .95em; right: .18em; bottom: -.72em; pointer-events: none; color: black; stroke: white; stroke-width: 1; paint-order: stroke; z-index: 1 }
+.word:is(.marked,:hover,:focus-visible) { text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: .06em }
+.cursor { position: absolute; width: .95em; height: .95em; right: .18em; bottom: -.72em; pointer-events: none; color: inherit; z-index: 1 }
 .reader.engaged .cursor { display: none }
-#meaning { margin: 1.45rem 0 0; font-size: 16px; color: #3c4942 }
-#error { margin: 1rem 0 0; color: #a23d14; font-size: 14px }
+#meaning { margin: 1.45rem 0 0; font-size: 18px }
+#error { margin: 1rem 0 0; font-size: 16px }
 #definition {
   position: absolute;
   z-index: 2;
@@ -114,17 +115,16 @@ h1 span { white-space: nowrap }
   pointer-events: none;
 }
 #definition span:first-child { color: var(--mint); font-family: Arial, sans-serif }
-.controls { font-size: 16px; margin-top: 22px; font-weight: 500 }
+.controls { font-size: 18px; margin-top: 22px; font-weight: 500 }
 .controls button { min-height: 44px; gap: 10px; transition: color .16s }
-.controls button:hover,.controls button[aria-expanded=true] { color: #136734 }
+.controls button:is(:hover, [aria-expanded=true]) span:last-child { text-decoration: underline; text-underline-offset: .3em }
 .disc { display: grid; place-items: center; width: 2.25em; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: #fff; transition: transform .18s, background-color .16s, color .16s }
-#play:is(:hover, :focus-visible) { color: #006b5d }
-#play:is(:hover, :focus-visible) .disc { background: #8ee59b; color: inherit; transform: scale(1.08) }
+#play:is(:hover, :focus-visible) .disc { background: #8ee59b; color: #006b5d; transform: scale(1.08) }
 .disc svg { width: 52%; height: 52% }
 .disc .stop-icon { display: none; width: 42%; height: 42% }
 .playing .disc .play-icon { display: none }
 .playing .disc .stop-icon { display: block }
-#show::before { content: ""; height: 1.2em; width: 1px; background: #bec1bf; margin: 0 16px 0 26px }
+#show::before { content: ""; height: 1.2em; width: 1px; background: currentColor; opacity: .65; margin: 0 16px 0 26px }
 #next { margin-left: auto }
 footer,footer nav { font-size: 13px; font-weight: 400; gap: 24px }
 dialog {
@@ -169,8 +169,9 @@ kbd { font-size: .94em }
   h1 span { display: block }
   .reader { padding: 26px 5vw 38px; margin-bottom: 24px }
   .reader::after { height: 28px }
-  #sentence { font-size: clamp(21px,6.1vw,28px); min-height: 3.75em; letter-spacing: -.025em }
-  .controls { font-size: clamp(13px,3.4vw,15px); margin-top: 20px }
+  #sentence { font-size: clamp(23px,6.7vw,31px); min-height: 3.75em; letter-spacing: -.025em }
+  #meaning { font-size: 17px }
+  .controls { font-size: clamp(14px,3.9vw,17px); margin-top: 20px }
   .controls button { gap: .4em }
   .disc { width: 2em }
   #show::before { margin: 0 2vw 0 3.5vw }
@@ -183,7 +184,6 @@ kbd { font-size: .94em }
 @media (max-width: 360px) {
   nav { gap: 10px; font-size: 12px }
   .reader { padding-inline: 12px }
-  .controls { font-size: 12px }
 }
 @media (max-height: 680px) and (max-width: 430px) {
   main { padding: 22px 0 32px }
