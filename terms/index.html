@@ -39,7 +39,7 @@ main, footer { width: min(740px, 88%); margin: auto }
 main {
   padding: clamp(32px, 6vw, 80px) 0 52px;
   --text: "Inter Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  font: 16px/24px var(--text);
+  font: 16px/28px var(--text);
   letter-spacing: -.2px;
   color: #201d1d;
 }
@@ -48,10 +48,10 @@ h1, h2 { font-family: "Aave Repro Variable", var(--text); font-weight: 500; text
 h1 { margin: 0; font-size: 24px; line-height: 36px }
 h1 + p { font-size: 14px; line-height: 22px; color: var(--muted); margin: 12px 0 32px }
 h2 { font-size: 20px; line-height: 30px; margin: 32px 0 16px }
-p, ul { margin: 0 0 16px }
+p, ul { margin: 0 0 20px }
 ul { padding-left: 1.3em }
 li { padding-left: .2em }
-li + li { margin-top: 12px }
+li + li { margin-top: 16px }
 li::marker { color: var(--green) }
 code { font-size: .9em; background: #f2f6f3; border-radius: 4px; padding: .08em .22em }
 #en:not(:target), main:has(#en:target) #zh { display: none }
@@ -60,12 +60,14 @@ details { position: relative; margin-left: 8px; font-size: 14px }
 summary, details a { display: flex; align-items: center; gap: 8px; cursor: pointer; border-radius: 10px; padding: 0 12px; height: 40px; color: var(--ink); text-decoration: none }
 summary { list-style: none; font-weight: 500 }
 summary::-webkit-details-marker { display: none }
-summary::after { content: ""; width: 6px; height: 6px; margin: -3px 3px 0 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
-details[open] summary::after { transform: rotate(225deg); margin-top: 3px }
+details svg { width: 18px; height: 18px; flex: none }
+summary .chevron { width: 16px; height: 16px }
+details[open] .chevron { transform: rotate(180deg) }
 details[open] summary, summary:hover, details a:hover { background: #f3f6f3 }
 details div { position: absolute; right: 0; top: calc(100% + 6px); width: 150px; background: white; padding: 6px; border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 10px 32px #15281e14 }
 details a[aria-current] { color: var(--green); font-weight: 600 }
-details a[aria-current]::after { content: ""; margin-left: auto; width: 5px; height: 10px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) }
+details a svg { display: none; margin-left: auto }
+details a[aria-current] svg { display: block }
 footer { border-top: 1px solid var(--rule); padding: 22px 0 42px }
 @media (max-width: 620px) {
   header { width: 88%; padding: 14px 0 0; flex-wrap: wrap; gap: 8px }
@@ -85,14 +87,13 @@ footer { border-top: 1px solid var(--rule); padding: 22px 0 42px }
   </nav>
   <details>
     <summary aria-label="切换语言 / Language">
-      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
-        <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
-      </svg>
+      <svg aria-hidden="true"><use href="../reicon.svg#globe"/></svg>
       <span data-en="English">简体中文</span>
+      <svg class="chevron" aria-hidden="true"><use href="../reicon.svg#chevron-down"/></svg>
     </summary>
     <div>
-      <a href="#zh" lang="zh-CN">简体中文</a>
-      <a href="#en" lang="en">English</a>
+      <a href="#zh" lang="zh-CN">简体中文<svg aria-hidden="true"><use href="../reicon.svg#check"/></svg></a>
+      <a href="#en" lang="en">English<svg aria-hidden="true"><use href="../reicon.svg#check"/></svg></a>
     </div>
   </details>
 </header>

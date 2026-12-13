@@ -18,9 +18,9 @@ a,button { color: inherit; text-decoration: none; display: inline-flex; align-it
 button { font: inherit; padding: 0; background: transparent; border: 0; cursor: pointer }
 button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
 :focus-visible { outline: 3px solid #177345; outline-offset: 4px; border-radius: 4px }
-[hidden],.symbols,#error:empty { display: none }
+[hidden],#error:empty { display: none }
 ::selection { background: #a8eca6; color: #111 }
-svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+svg { width: 1.3em; height: 1.3em; fill: none }
 header,footer,nav,.brand,.controls { display: flex; align-items: center }
 header,footer { justify-content: space-between }
 .brand { gap: 1.4rem; font-weight: 850; font-size: 2.65rem; letter-spacing: -.045em }
@@ -33,7 +33,7 @@ main { margin: auto 0; padding: 3.8rem 0 10.8rem; text-align: center }
 h1,p { margin: 0 }
 h1 { font-size: 5.26rem; line-height: 1.25; font-weight: 850; letter-spacing: .011em; -webkit-text-stroke: .034em; text-wrap: balance }
 em { position: relative; font-style: normal; white-space: nowrap }
-em svg { position: absolute; bottom: -.26em; left: 0; width: 100%; height: .29em }
+em svg { stroke-linecap: round; position: absolute; bottom: -.26em; left: 0; width: 100%; height: .29em }
 .sub { margin: 2.4rem 0 7.45rem; font-size: 2.04rem; color: #252b2a; font-weight: 400; letter-spacing: .075em }
 .reader {
   position: relative;
@@ -63,7 +63,7 @@ em svg { position: absolute; bottom: -.26em; left: 0; width: 100%; height: .29em
   box-shadow: 0 0 0 .06em var(--mint);
 }
 
-.cursor { position: absolute; width: .63em; height: .8em; right: .18em; bottom: -.72em; pointer-events: none; stroke: white; fill: black; stroke-width: 1.6; z-index: 1 }
+.cursor { position: absolute; width: .95em; height: .95em; right: .18em; bottom: -.72em; pointer-events: none; color: black; stroke: white; stroke-width: 1; paint-order: stroke; z-index: 1 }
 .reader.engaged .cursor { display: none }
 #meaning { margin: 1.45rem 0 0; font-size: max(16px, 1.6rem); color: #3c4942 }
 #error { margin: 1rem 0 0; color: #a23d14; font-size: max(14px, 1rem) }
@@ -86,9 +86,10 @@ em svg { position: absolute; bottom: -.26em; left: 0; width: 100%; height: .29em
 .controls button:hover,.controls button[aria-expanded=true] { color: #136734 }
 .disc { display: grid; place-items: center; width: 3.55rem; aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: #fff; transition: transform .18s }
 #play:hover .disc { transform: scale(1.08) }
-.playing .disc svg { display: none }
-.playing .disc::after { content: ""; background: white; width: 34%; height: 34%; border-radius: 18% }
-.disc svg { fill: currentColor; stroke: none; width: 52%; height: 52% }
+.disc svg { width: 52%; height: 52% }
+.disc .stop-icon { display: none; width: 42%; height: 42% }
+.playing .disc .play-icon { display: none }
+.playing .disc .stop-icon { display: block }
 #show::before { content: ""; height: 1.2em; width: 1px; background: #bec1bf; margin: 0 1.85rem 0 3rem }
 #next { margin-left: auto }
 footer,footer nav { font-size: max(14px,1.4rem); font-weight: 600; gap: 3rem }
@@ -116,8 +117,10 @@ dialog p { color: #424944; font-weight: 400 }
 dialog a { text-decoration: underline; text-underline-offset: .2em; color: #136734 }
 details { border-top: 1px solid #e0e6e2; padding: 14px 0 }
 details p { margin-top: 8px }
-summary { cursor: pointer }
-summary::marker { color: #418954 }
+summary { cursor: pointer; display: flex; align-items: center; gap: 8px; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary svg { flex: none; width: 1em; height: 1em; color: #418954; transform: rotate(-90deg) }
+details[open] summary svg { transform: none }
 kbd { font-size: .94em }
 @media (prefers-reduced-motion: no-preference) {
   .playing .bunny { animation: listen 1.4s ease-in-out infinite }
