@@ -34,7 +34,42 @@ const cursor = find('.cursor');
 let index = 0;
 let audio;
 
+const mascot = find('.mascot');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let gazeFrame, speechFrame;
+function resetGaze() {
+  cancelAnimationFrame(gazeFrame);
+  mascot.style.removeProperty('--look-x');
+  mascot.style.removeProperty('--look-y');
+}
+document.addEventListener('pointermove', ({ clientX, clientY, pointerType }) => {
+  if (pointerType === 'touch' || reducedMotion.matches) return;
+  cancelAnimationFrame(gazeFrame);
+  gazeFrame = requestAnimationFrame(() => {
+    // Measure the stationary SVG, so the moving layers never chase themselves.
+    const box = mascot.getBoundingClientRect();
+    const limit = n => Math.max(-1, Math.min(1, n));
+    mascot.style.setProperty('--look-x', limit((clientX - box.left - box.width / 2) / 160));
+    mascot.style.setProperty('--look-y', limit((clientY - box.top - box.height * .6) / 180));
+  });
+});
+document.documentElement.addEventListener('pointerleave', resetGaze);
+window.addEventListener('blur', resetGaze);
+reducedMotion.addEventListener('change', resetGaze);
+
+function animateSpeech(clip, name) {
+  if (audio !== clip) return;
+  const level = Number(mouthCues[name]?.[Math.floor(clip.currentTime * 25)]) || 0;
+  const opening = reducedMotion.matches ? .6 : level / 9;
+  mascot.style.setProperty('--opening', opening);
+  mascot.classList.toggle('talking', opening > 0);
+  speechFrame = requestAnimationFrame(() => animateSpeech(clip, name));
+}
+
 function stop() {
+  cancelAnimationFrame(speechFrame);
+  mascot.classList.remove('talking');
+  mascot.style.removeProperty('--opening');
   audio?.pause();
   audio = null;
   card.classList.remove('playing');
@@ -49,7 +84,7 @@ function listen(name) {
   card.classList.add('playing', 'engaged');
   play.lastElementChild.textContent = '停止朗读';
   clip.onended = () => { if (audio === clip) stop(); };
-  clip.play().catch(() => {
+  clip.play().then(() => animateSpeech(clip, name)).catch(() => {
     if (audio !== clip) return;
     stop();
     error.textContent = '音频暂时无法播放，请稍后重试。';

@@ -8,8 +8,9 @@
   <meta name="theme-color" content="#c5eaff">
   <link rel="icon" href="icon.png">
   <link rel="preload" as="image" href="meadow.webp">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script defer src="reader.js"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script defer src="speech.js"></script>
+  <script defer src="reader.js?v=2"></script>
 </head>
 <body>
   <header>
@@ -19,10 +20,40 @@
     </nav>
   </header>
   <main>
-    <h1>选中英文，<span>开口兔<em>读给你听<svg viewBox="0 0 322 24" preserveAspectRatio="none" aria-hidden="true">
-      <filter id="chalk" x="-5%" y="-30%" width="110%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".44" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter>
-      <path d="M5 16Q75 -2 168 17Q251 -3 317 16" stroke="#62b834" filter="url(#chalk)" stroke-width="9"/>
-    </svg></em></span></h1>
+    <h1>选中英文，<span><svg class="mascot" aria-hidden="true" viewBox="0 0 550 398" fill="#8EE59B">
+        <defs>
+          <path id="ear" d="M0 54.8856C0 24.5731 24.5731 0 54.8856 0C90.22 0 116.348 32.9019 108.345 67.318L59.4141 277.719C56.2437 291.352 44.0945 301 30.0982 301C13.4754 301 0 287.525 0 270.902V54.8856Z"/>
+          <path id="eye" d="M174 240.63h78.74a39.37 39.37 0 0 1-78.74 0Z"/>
+          <clipPath id="lip"><path d="M128.933 2.56519C130.52 1.98919 131.313 1.7012 132.11 1.50149C134.664 0.861314 137.336 0.861314 139.89 1.50149C140.687 1.7012 141.48 1.98919 143.067 2.56519V2.56519C161.956 9.42131 171.401 12.8494 173.822 15.149C182.124 23.0348 179.697 36.8345 169.203 41.4144C166.142 42.75 156.095 42.75 136 42.75V42.75C115.905 42.75 105.858 42.75 102.797 41.4144C92.3026 36.8345 89.8756 23.0348 98.1779 15.149C100.599 12.8494 110.044 9.4213 128.933 2.56519V2.56519Z"/></clipPath>
+        </defs>
+        <g class="head">
+          <g class="ears">
+            <use href="#ear" transform="translate(253 0) scale(-1 1)"/>
+            <use href="#ear" x="296"/>
+          </g>
+          <rect y="185" width="550" height="213" rx="106.5"/>
+          <g class="face">
+            <g fill="white">
+              <use href="#eye"/>
+              <use href="#eye" x="122"/>
+            </g>
+            <path class="pupils" fill="black" d="M197.74 240.63h31.26a15.63 15.63 0 0 1-31.26 0Zm122 0h31.26a15.63 15.63 0 0 1-31.26 0Z"/>
+            <ellipse cx="152.65" cy="289.77" rx="77.5" ry="43.5" transform="rotate(9.56 152.65 289.77)"/>
+            <ellipse cx="396.65" cy="289.77" rx="77.5" ry="43.5" transform="rotate(-9.56 396.65 289.77)"/>
+            <g transform="translate(225.585 256)">
+              <path fill="black" d="M42.6132 24.2369C44.3504 25.9642 45.2189 26.8279 46.1409 27.3157C48.189 28.3995 50.6407 28.3995 52.6888 27.3157C53.6108 26.8279 54.4794 25.9642 56.2165 24.2369V24.2369C59.9995 20.4755 61.891 18.5947 62.4237 17.0996C63.6273 13.722 62.084 9.98106 58.849 8.43456C57.417 7.75 54.7496 7.75 49.4149 7.75V7.75C44.0801 7.75 41.4127 7.75 39.9808 8.43456C36.7458 9.98106 35.2025 13.722 36.406 17.0996C36.9388 18.5947 38.8303 20.4755 42.6132 24.2369V24.2369Z"/>
+              <path class="smile" fill="none" stroke="black" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"
+                d="M12.415 45.9256C26.9907 47.7009 39.915 48.5 49.968 34.5C60.415 48.5 72.8704 47.8056 88.415 45.9256 M94.7837 30.7588C90.9983 37.1308 89.4052 43.8151 90.5145 50.4006C91.1436 54.1351 92.6041 57.615 94.7837 60.7998 M4.92044 30.3276C8.70582 36.6996 10.2989 43.3839 9.18959 49.9695C8.56053 53.704 7.1 57.1838 4.92044 60.3686"/>
+            </g>
+            <g transform="translate(139 282)">
+              <g class="jaw" clip-path="url(#lip)">
+                <rect width="272" height="57" fill="#006B5D"/>
+                <circle cx="136" cy="68" r="36" fill="#00A18E"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>开口兔读给你听</span></h1>
     <p class="sub">在 Chrome 里划词朗读、悬停查词，整段翻译。</p>
     <section class="reader" aria-label="英文例句体验">
       <svg class="cursor" aria-hidden="true"><use href="reicon.svg#cursor-filled"/></svg>

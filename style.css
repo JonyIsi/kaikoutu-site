@@ -30,8 +30,25 @@ nav a:hover,nav button:hover { text-decoration: underline; text-underline-offset
 main { margin: auto 0; padding: 3.8rem 0 10.8rem; text-align: center }
 h1,p { margin: 0 }
 h1 { font-size: clamp(36px, 4rem, 48px); line-height: 1.25; font-weight: 500; -webkit-font-smoothing: antialiased; letter-spacing: .011em; text-wrap: balance }
-em { position: relative; font-style: normal; white-space: nowrap }
-em svg { stroke-linecap: round; position: absolute; bottom: -.26em; left: 0; width: 100%; height: .29em }
+h1 span { white-space: nowrap }
+.mascot {
+  width: 1.66em;
+  height: auto;
+  aspect-ratio: 550 / 398;
+  vertical-align: -.12em;
+  margin-right: .3em;
+  overflow: visible;
+  fill: #8ee59b;
+}
+.head { transform: translate(calc(var(--look-x, 0) * 12px), calc(var(--look-y, 0) * 9px)); transition: transform .28s ease-out }
+.ears { transform-origin: 275px 200px; transform: rotate(calc(var(--look-x, 0) * 5deg)); transition: transform .36s ease-out }
+.face { transform: translate(calc(var(--look-x, 0) * 22px), calc(var(--look-y, 0) * 14px)); transition: transform .18s ease-out }
+.pupils { transform: translateX(calc(var(--look-x, 0) * 18px)); transition: transform .09s ease-out }
+.jaw { transform-origin: 136px 2px; transform: scaleY(var(--opening, 0)); transition: transform 55ms linear }
+.talking .smile { opacity: 0 }
+@media (prefers-reduced-motion: reduce) {
+  .mascot g, .mascot path { transition: none }
+}
 .sub { margin: 20px 0 48px; font-size: 18px; color: #252b2a; font-weight: 400; letter-spacing: 0; text-wrap: balance }
 .reader {
   position: relative;
