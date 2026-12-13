@@ -125,8 +125,8 @@ kbd { font-size: .94em }
   .playing .bunny { animation: listen 1.4s ease-in-out infinite }
   @keyframes listen {
     0%,100% { transform: translateY(-91%) }
-    35% { transform: translateY(-94%) rotate(-4deg) }
-    70% { transform: translateY(-91%) rotate(2deg) }
+    35% { transform: translateY(-92%) rotate(-1.5deg) }
+    70% { transform: translateY(-91%) rotate(1deg) }
   }
 }
 @media (max-aspect-ratio: 1/1) {

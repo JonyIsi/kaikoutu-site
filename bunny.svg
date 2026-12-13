@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 427" fill="#8EE59B">
-  <!-- Extension speaking pose: assets/bunny-ear.svg, btn-tail.svg and face-closed.svg. -->
+  <!-- Keep the original ear and face geometry. The card edge occludes the chin at y=389. -->
   <defs>
     <path id="ear" d="M0 54.8856C0 24.5731 24.5731 0 54.8856 0C90.22 0 116.348 32.9019 108.345 67.318L59.4141 277.719C56.2437 291.352 44.0945 301 30.0982 301C13.4754 301 0 287.525 0 270.902V54.8856Z"/>
     <path id="eye" d="M174 240.63h78.74a39.37 39.37 0 0 1-78.74 0Z"/>
+    <clipPath id="above-card"><rect width="550" height="389"/></clipPath>
+    <ellipse id="paw" cy="388" rx="52" ry="39"/>
   </defs>
   <use href="#ear" transform="translate(253 0) scale(-1 1)"/>
   <use href="#ear" x="296"/>
-  <rect y="185" width="550" height="213" rx="106.5"/>
-  <path transform="translate(234.74 395.7)" d="M31.9891 26.6553L23.6235 13.1535C18.5565 4.97563 9.62041 0 0 0H80.5146C70.8942 0 61.958 4.97564 56.8911 13.1536L48.5255 26.6553C44.7223 32.7937 35.7923 32.7936 31.9891 26.6553Z"/>
+  <rect clip-path="url(#above-card)" y="185" width="550" height="213" rx="106.5"/>
   <g fill="white">
     <use href="#eye"/>
     <use href="#eye" x="122"/>
@@ -20,4 +21,10 @@
     <path fill="none" stroke="black" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"
       d="M12.415 45.9256C26.9907 47.7009 39.915 48.5 49.968 34.5C60.415 48.5 72.8704 47.8056 88.415 45.9256 M94.7837 30.7588C90.9983 37.1308 89.4052 43.8151 90.5145 50.4006C91.1436 54.1351 92.6041 57.615 94.7837 60.7998 M4.92044 30.3276C8.70582 36.6996 10.2989 43.3839 9.18959 49.9695C8.56053 53.704 7.1 57.1838 4.92044 60.3686"/>
   </g>
+  <g clip-path="url(#above-card)" stroke="white" stroke-width="14">
+    <use href="#paw" x="97"/>
+    <use href="#paw" x="453"/>
+  </g>
+  <use href="#paw" x="97"/>
+  <use href="#paw" x="453"/>
 </svg>
