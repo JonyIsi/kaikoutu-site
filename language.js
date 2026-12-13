@@ -12,7 +12,7 @@ function syncLanguage() {
   document.querySelector('nav').ariaLabel = english ? 'Legal' : '协议与政策';
   document.querySelector('.brand').ariaLabel = english ? 'Kaikoutu home' : '开口兔首页';
   for (const el of labels) el.textContent = english ? el.dataset.en : el.dataset.zh;
-  for (const link of document.querySelectorAll('nav a, #back')) link.hash = hash;
+  for (const link of document.querySelectorAll('nav a')) link.hash = hash;
   for (const link of menu.querySelectorAll('a')) {
     if (link.hash === hash) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
