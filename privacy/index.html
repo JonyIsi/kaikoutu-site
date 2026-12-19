@@ -100,15 +100,15 @@ details a[aria-current] svg { display: block }
 <main>
   <section id="zh" lang="zh-CN">
     <h1>开口兔隐私政策</h1>
-    <p>更新于 2026 年 12 月 13 日</p>
+    <p>更新于 2026 年 12 月 19 日</p>
 <p>开口兔帮助你听懂网页上选中的英文。新安装默认关闭。阅读欢迎页提示并点击同意进入后，划词朗读才会开启。你可以随时关闭「划线自动朗读」，停止网页上的划词朗读、悬停查词和翻译。</p>
 <h2>什么时候会发送文本</h2>
 <ul>
-<li><strong>选中英文</strong>。扩展在本机识别选区、定位单词并显示朗读进度。基础朗读调用 Chrome 的系统语音功能。使用在线发音人时，其服务商可能接收朗读文本，包括自动选择的在线语音。需要离线朗读时，请选择本地发音人。</li>
+<li><strong>选中英文</strong>。扩展在本机识别选区、定位单词并显示朗读进度。未开启 AI 朗读时，扩展使用 Chrome 系统语音。你可以选择本地或在线发音人。未指定发音人或所选发音人不可用时，扩展会自动选择。使用在线发音人时，语音服务商可能收到朗读文本。</li>
 <li><strong>在选区内悬停</strong>。鼠标停在一个词上时，扩展会把这个词发送给有道（<code>dict.youdao.com</code>）查询音标和释义。资料不全时，可能向 Free Dictionary API（<code>api.dictionaryapi.dev</code>）补查音标，或使用下列默认翻译服务补查释义。开启 AI 翻译也不改变查词服务。</li>
 <li><strong>点击「翻译」</strong>。默认把选中的英文按行发送给 Google（<code>translate.googleapis.com</code>）。请求失败时，依次尝试 MyMemory（<code>api.mymemory.translated.net</code>）和有道（<code>dict.youdao.com</code>），部分服务仅处理较短的文本。</li>
 <li><strong>可选 AI 翻译</strong>。默认关闭。提交 API Key 测试时，扩展向 DeepSeek（<code>api.deepseek.com</code>）发送密钥和固定的测试消息「Hi」，不附网页内容。开启后，只有点击「翻译」才会把选区文本、翻译指令及用于认证的密钥发送给 DeepSeek。若请求失败，不会把选区转发给默认翻译服务。</li>
-<li><strong>可选 AI 朗读</strong>。默认关闭。手动开启后，扩展从 Hugging Face（<code>huggingface.co</code> 及其 <code>*.hf.co</code> 下载域名）获取 Kokoro 模型数据，连接失败时可改用镜像 <code>hf-mirror.com</code>。模型下载不包含朗读文本。Kokoro 在本机合成多词选区的语音，单词或合成失败时仍使用系统语音。</li>
+<li><strong>可选 AI 朗读</strong>。默认关闭。手动开启后，扩展按需从 Hugging Face（<code>huggingface.co</code> 及其 <code>*.hf.co</code> 下载域名）下载 Kokoro 模型及相关文件，缓存在本机。下载失败时，扩展可能改用镜像 <code>hf-mirror.com</code>。下载请求不包含选文。Kokoro 在本机为选中的英文单词、句子和段落合成语音，不会把选文发送给模型提供方。若 Kokoro 因模型加载、语音合成或音频播放失败而无法继续，扩展会自动改用 Chrome 系统语音，从出错的片段继续朗读。若此时使用在线发音人，语音服务商可能收到从该片段起的朗读文本。</li>
 </ul>
 <p>扩展只在本机用鼠标位置、键盘选区和滚动事件判断何时朗读、查词和定位气泡，不记录操作轨迹。它不收集浏览历史、网站 Cookie 或密码框内容，不把网页地址或选区外的正文附到上述请求中。请避免选中或提交敏感内容。</p>
 <p>扩展通过 HTTPS 直接请求上述接口。服务商可接收到 IP 地址等连接信息，可能按各自政策记录请求或使用服务合作方。例如，<a href="https://mymemory.translated.net/terms-and-conditions" rel="noopener noreferrer" target="_blank">MyMemory 条款</a>说明其可能长期保留提交的文本片段。清除本机数据不会删除第三方持有的记录。打开外部链接时，目标网站会按其政策处理访问。</p>
@@ -124,15 +124,15 @@ details a[aria-current] svg { display: block }
 </section>
   <section id="en" lang="en">
     <h1>Privacy Policy</h1>
-    <p>Last updated December 13, 2026</p>
+    <p>Last updated December 19, 2026</p>
 <p>开口兔 (Kaikoutu) helps you listen to and understand English you select on web pages. A new installation stays off until you accept the welcome notice and enter the menu. Turn off automatic reading at any time to stop selection-based reading, lookup and translation on web pages.</p>
 <h2>When text leaves your device</h2>
 <ul>
-<li><strong>Selecting English</strong>. The extension identifies your selection, locates words and highlights reading progress locally. Basic reading uses Chrome text-to-speech. An online voice, including one chosen automatically, may send the text to its speech provider. Choose a local voice for offline reading.</li>
+<li><strong>Selecting English</strong>. The extension identifies your selection, locates words and highlights reading progress locally. When AI reading is off, the extension uses Chrome text-to-speech. You can choose a local or online voice. If you have not chosen a voice or your choice is unavailable, the extension selects one automatically. If an online voice is used, its provider may receive the text it reads.</li>
 <li><strong>Hovering over a selected word</strong>. The extension sends that word to Youdao (<code>dict.youdao.com</code>) for pronunciation and meaning. If necessary, it requests missing pronunciation from Free Dictionary API (<code>api.dictionaryapi.dev</code>) or a definition from the default translation services below. These lookups work the same way with AI translation enabled.</li>
 <li><strong>Clicking Translate</strong>. By default, the extension sends the selected English text line by line to Google (<code>translate.googleapis.com</code>). If a request fails, it may try MyMemory (<code>api.mymemory.translated.net</code>), then Youdao (<code>dict.youdao.com</code>). Some services process only short passages.</li>
 <li><strong>Optional AI translation</strong>. This is off by default. Testing sends your API key and a fixed “Hi” message to DeepSeek (<code>api.deepseek.com</code>) without any page content. Once enabled, only clicking Translate sends the selection, translation instructions and your authentication key to DeepSeek. Failed requests are never forwarded to the default translation services.</li>
-<li><strong>Optional AI reading</strong>. This is off by default. Enabling it downloads Kokoro model data from Hugging Face (<code>huggingface.co</code> and its <code>*.hf.co</code> download hosts), with <code>hf-mirror.com</code> as a fallback. Downloads contain no reading text. Kokoro synthesizes multiword passages on your device. Single words and speech fallback still use Chrome voices.</li>
+<li><strong>Optional AI reading</strong>. This is off by default. When you turn it on, the extension downloads the Kokoro model and related files as needed from Hugging Face (<code>huggingface.co</code> and its <code>*.hf.co</code> download hosts) and caches them on your device. If a download fails, the extension may use the mirror at <code>hf-mirror.com</code>. Download requests do not include your selection. Kokoro synthesizes speech for individual English words, sentences and paragraphs on your device without sending the selected text to the model provider. If Kokoro cannot continue because of a model loading, synthesis or playback error, the extension automatically switches to Chrome text-to-speech and resumes at the affected segment. If an online voice is used, its provider may receive the text read from that point on.</li>
 </ul>
 <p>The extension uses pointer positions, keyboard selections and scrolling events locally to trigger reading and lookup and to position the controls. It does not log these interactions, collect browsing history, website cookies or password fields, or attach the page URL or surrounding page text to these requests. Avoid selecting or submitting sensitive material.</p>
 <p>The extension contacts these APIs directly over HTTPS. Providers receive connection details such as your IP address and may log requests or use service partners under their own policies. For example, <a href="https://mymemory.translated.net/terms-and-conditions" rel="noopener noreferrer" target="_blank">MyMemory’s terms</a> describe long-term retention of submitted segments. Deleting local data does not erase third-party records. External websites apply their own policies when you open a link.</p>
