@@ -1,6 +1,6 @@
 :root {
   --unit: clamp(10px, min(1vw, 1.5svh), 16px);
-  --ink: #0a0c0c;
+  --ink: #002D24;
   --mint: #bcf7ba;
   font: 400 var(--unit)/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   color: var(--ink);
@@ -19,7 +19,7 @@ button { font: inherit; padding: 0; background: transparent; border: 0; cursor: 
 button, a, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
 :focus-visible { outline: 3px solid #177345; outline-offset: 4px; border-radius: 4px }
 [hidden],#error:empty { display: none }
-::selection { background: #a8eca6; color: #111 }
+::selection { background: #a8eca6; color: var(--ink) }
 svg { width: 1.3em; height: 1.3em; fill: none }
 header,footer,nav,.controls { display: flex; align-items: center }
 header { justify-content: flex-end }
@@ -68,7 +68,7 @@ h1 span { white-space: nowrap }
   min-height: 48px;
   gap: 8px;
   border-radius: 999px;
-  background: var(--ink);
+  background: #0a0c0c;
   color: white;
   font-size: 16px;
   font-weight: 500;
@@ -155,7 +155,7 @@ dialog {
   width: min(560px,92vw);
   max-height: 85svh;
   border-radius: 28px;
-  color: #111;
+  color: var(--ink);
   background: #fff;
   box-shadow: 0 8px 48px #00000026;
   font-size: 14px;
@@ -164,7 +164,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop { background: #0003; backdrop-filter: blur(6px) }
-dialog ::selection { background: #ddd; color: #111 }
+dialog ::selection { background: #ddd; color: var(--ink) }
 dialog :focus-visible { outline: 2px solid #555; outline-offset: 3px }
 dialog form { position: absolute; top: 20px; right: 20px }
 dialog button[aria-label] { background: #f3f3f3; border-radius: 50%; padding: 8px }
@@ -172,8 +172,8 @@ dialog button svg { width: 20px; height: 20px }
 dialog :is(h3,summary) { font-size: 16px; font-weight: 400 }
 dialog h2 { font-size: 22px; font-weight: 500; margin: 0 40px 20px 0; line-height: 1.45 }
 dialog h3 { margin: 18px 0 3px }
-dialog p { color: #444 }
-dialog a { text-decoration: underline; text-underline-offset: .2em; color: #222 }
+dialog p { color: var(--ink) }
+dialog a { text-decoration: underline; text-underline-offset: .2em; color: var(--ink) }
 details { border-top: 1px solid #e5e5e5; padding: 14px 0 }
 details p { margin-top: 8px }
 summary { cursor: pointer; display: flex; align-items: center; gap: 8px; list-style: none }

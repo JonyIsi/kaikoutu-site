@@ -17,13 +17,13 @@
 :root {
   font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   background: #fff;
-  color: #303632;
-  --ink: #161a17;
+  color: var(--ink);
+  --ink: #002D24;
   --muted: #626c66;
   --green: #137342;
 }
 body { margin: 0; overflow-wrap: anywhere }
-::selection { background: #bdf2c5; color: #131916 }
+::selection { background: #bdf2c5; color: var(--ink) }
 a { color: var(--green); text-underline-offset: .22em }
 a:hover { color: #0b502d; text-decoration-thickness: 2px }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 4px }
@@ -34,8 +34,8 @@ nav { margin-left: auto; gap: clamp(16px, 3vw, 32px) }
 nav a, .brand { text-decoration: none; line-height: 44px; color: var(--muted); font-size: 14px }
 .brand { gap: 10px; color: var(--ink); font-size: 19px; font-weight: 700 }
 header :focus-visible { outline-color: #444 }
-nav a, details a { color: #444 }
-nav a[aria-current], details a[aria-current] { color: #000; font-weight: 600 }
+nav a, details a { color: var(--ink) }
+nav a[aria-current], details a[aria-current] { color: var(--ink); font-weight: 600 }
 main {
   width: min(740px, 88%);
   margin: auto;
@@ -43,7 +43,7 @@ main {
   --text: "Inter Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   font: 16px/28px var(--text);
   letter-spacing: -.2px;
-  color: #201d1d;
+  color: var(--ink);
 }
 strong { font-weight: 600 }
 h1, h2 { font-family: "Aave Repro Variable", var(--text); font-weight: 500; text-wrap: balance; letter-spacing: -.4px }
@@ -60,7 +60,7 @@ code { font-size: .9em; background: #f2f6f3; border-radius: 4px; padding: .08em 
 section { scroll-margin-top: 200px }
 details { position: relative; margin-left: 8px; font-size: 14px }
 summary, details a { display: flex; align-items: center; gap: 8px; cursor: pointer; border-radius: 10px; padding: 0 12px; height: 40px; text-decoration: none }
-summary { color: #000; list-style: none; font-weight: 500 }
+summary { color: var(--ink); list-style: none; font-weight: 500 }
 summary::-webkit-details-marker { display: none }
 details svg { width: 18px; height: 18px; flex: none }
 summary .chevron { width: 16px; height: 16px }
