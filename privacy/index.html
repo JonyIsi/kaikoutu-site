@@ -101,50 +101,80 @@ details a[aria-current] svg { display: block }
   <section id="zh" lang="zh-CN">
     <h1>开口兔隐私政策</h1>
     <p>更新于 2026 年 12 月 19 日</p>
-<p>开口兔帮助你听懂网页上选中的英文。新安装默认关闭。阅读欢迎页提示并点击同意进入后，划词朗读才会开启。你可以随时关闭「划线自动朗读」，停止网页上的划词朗读、悬停查词和翻译。</p>
-<h2>什么时候会发送文本</h2>
+<p>本政策说明开口兔如何处理你的信息，以及你可以如何管理这些信息。首次安装后，划词朗读默认关闭。你在欢迎页同意并进入后即可使用，随时可以关闭。</p>
+<h2>1. 我们如何处理你的信息</h2>
 <ul>
-<li><strong>选中英文</strong>。扩展在本机识别选区、定位单词并显示朗读进度。未开启 AI 朗读时，扩展使用 Chrome 系统语音。你可以选择本地或在线发音人。未指定发音人或所选发音人不可用时，扩展会自动选择。使用在线发音人时，语音服务商可能收到朗读文本。</li>
-<li><strong>在选区内悬停</strong>。鼠标停在一个词上时，扩展会把这个词发送给有道（<code>dict.youdao.com</code>）查询音标和释义。资料不全时，可能向 Free Dictionary API（<code>api.dictionaryapi.dev</code>）补查音标，或使用下列默认翻译服务补查释义。开启 AI 翻译也不改变查词服务。</li>
-<li><strong>点击「翻译」</strong>。默认把选中的英文按行发送给 Google（<code>translate.googleapis.com</code>）。请求失败时，依次尝试 MyMemory（<code>api.mymemory.translated.net</code>）和有道（<code>dict.youdao.com</code>），部分服务仅处理较短的文本。</li>
-<li><strong>可选 AI 翻译</strong>。默认关闭。提交 API Key 测试时，扩展向 DeepSeek（<code>api.deepseek.com</code>）发送密钥和固定的测试消息「Hi」，不附网页内容。开启后，只有点击「翻译」才会把选区文本、翻译指令及用于认证的密钥发送给 DeepSeek。若请求失败，不会把选区转发给默认翻译服务。</li>
-<li><strong>可选 AI 朗读</strong>。默认关闭。手动开启后，扩展按需从 Hugging Face（<code>huggingface.co</code> 及其 <code>*.hf.co</code> 下载域名）下载 Kokoro 模型及相关文件，缓存在本机。下载失败时，扩展可能改用镜像 <code>hf-mirror.com</code>。下载请求不包含选文。Kokoro 在本机为选中的英文单词、句子和段落合成语音，不会把选文发送给模型提供方。若 Kokoro 因模型加载、语音合成或音频播放失败而无法继续，扩展会自动改用 Chrome 系统语音，从出错的片段继续朗读。若此时使用在线发音人，语音服务商可能收到从该片段起的朗读文本。</li>
+<li><strong>划词朗读</strong>。开口兔在本机识别选中的英文。使用系统在线语音时，语音服务商可能收到朗读文本，包括扩展自动选择在线语音的情况。</li>
+<li><strong>单词查询</strong>。将鼠标悬停在选区内的单词上时，开口兔会把该词发送给词典或翻译服务，获取音标和释义。开启 AI 翻译不会改变查词服务。</li>
+<li><strong>文本翻译</strong>。点击「翻译」时，开口兔会将选文发送给默认翻译服务。开启 AI 翻译后，点击「翻译」会将选文、翻译指令和用于认证的密钥发送给 DeepSeek。请求失败时不会将选文转发给默认翻译服务。</li>
+<li><strong>AI 朗读</strong>。默认关闭。开启后，开口兔按需下载并缓存语音模型，在本机朗读英文单词、句子和段落。下载请求不包含选文，本地语音合成不会将选文发送给模型提供方。若 AI 朗读不可用，扩展会自动切换到系统语音。若此时使用在线语音，服务商可能收到从出错片段起的朗读文本。</li>
 </ul>
-<p>扩展只在本机用鼠标位置、键盘选区和滚动事件判断何时朗读、查词和定位气泡，不记录操作轨迹。它不收集浏览历史、网站 Cookie 或密码框内容，不把网页地址或选区外的正文附到上述请求中。请避免选中或提交敏感内容。</p>
-<p>扩展通过 HTTPS 直接请求上述接口。服务商可接收到 IP 地址等连接信息，可能按各自政策记录请求或使用服务合作方。例如，<a href="https://mymemory.translated.net/terms-and-conditions" rel="noopener noreferrer" target="_blank">MyMemory 条款</a>说明其可能长期保留提交的文本片段。清除本机数据不会删除第三方持有的记录。打开外部链接时，目标网站会按其政策处理访问。</p>
-<h2>在哪里保存，怎样删除</h2>
+<h2>2. 第三方服务</h2>
 <ul>
-<li><strong>设置</strong>。主开关、发音人、语速、音量等偏好通过 <code>chrome.storage.sync</code> 保存，启用 Chrome 同步时可能跨设备同步。同步存储不可用时使用本地存储。欢迎页确认状态、两项 AI 功能的开关只保存在本机。</li>
-<li><strong>API Key</strong>。新密钥测试成功后才保存。密钥以 AES-GCM 密文存于本机 <code>chrome.storage.local</code>，该存储区限制为受信任的扩展环境（<code>TRUSTED_CONTEXTS</code>）。加密使用的不可导出密钥保存在本扩展的本地 IndexedDB。扩展不把 API Key 同步到其他设备，也不提供给网页或内容脚本。升级时，扩展会尝试加密旧版密钥。如果迁移失败，原密钥仍会在本机保留为明文，AI 翻译会关闭，请按提示更换或清除旧密钥。关闭 AI 翻译会保留密钥。在「AI 翻译」中可以更换或清除它。如需撤销密钥，请前往 <a href="https://platform.deepseek.com/api_keys" rel="noopener noreferrer" target="_blank">DeepSeek 控制台</a>。</li>
-<li><strong>缓存</strong>。为减少重复请求和等待，当前选区、最近的查词和翻译结果、合成的语音片段会在内存中暂存，相关页面或扩展进程结束时释放。扩展不建立持久的选区历史。模型文件缓存在本机浏览器中，关闭 AI 朗读不会主动删除模型。卸载扩展可移除本机扩展数据，Chrome 同步数据由浏览器的同步设置管理。</li>
+<li><strong>浏览器或系统语音服务商</strong>提供在线朗读。</li>
+<li><strong>有道、Free Dictionary API</strong> 提供单词查询。</li>
+<li><strong>Google、MyMemory、有道</strong> 提供默认翻译及补充释义。</li>
+<li><strong>DeepSeek</strong> 提供可选的 AI 翻译及密钥验证。</li>
+<li><strong>Hugging Face、HF Mirror</strong> 提供语音模型下载。</li>
 </ul>
-<h2>限定用途与联系</h2>
-<p>开口兔遵守 <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener noreferrer" target="_blank">Chrome 应用商店用户数据政策的限定用途要求</a>，包括对从 Google API 获取的信息的使用和传输。扩展仅为上述阅读功能处理和传输所需数据。开发者不运营接收这些数据的后台服务器，不收集、留存、人工查看或出售你的选区和密钥，不用于广告、用户画像、信用评估或放贷。</p>
-<p>如有隐私问题，请使用 Chrome 应用商店商品页上的开发者联系方式，也可通过 <a href="https://x.com/JonyChen95" rel="noopener noreferrer" target="_blank">Jony 的 X 主页</a>联系。请勿发送密钥或敏感原文。</p>
+<p>这些服务可能收到 IP 地址等连接信息，并按各自政策处理和保存数据。例如，<a href="https://mymemory.translated.net/terms-and-conditions" rel="noopener noreferrer" target="_blank">MyMemory 的条款</a>说明其可能长期保留提交的文本片段。请避免选中或提交敏感、机密或涉及他人隐私的内容。</p>
+<h2>3. 信息存储与管理</h2>
+<ul>
+<li><strong>偏好设置</strong>。朗读开关、发音人、语速和音量等偏好可能通过 Chrome 同步到其他设备。欢迎页确认状态及 AI 功能开关仅保存在本机。</li>
+<li><strong>API Key</strong>。验证时，开口兔向 DeepSeek 发送你的密钥和测试消息，不含网页内容。通过验证的新密钥加密保存在本机，不会跨设备同步或提供给网页。关闭 AI 翻译会保留密钥。你可以在「AI 翻译」中更换或清除密钥，或前往 <a href="https://platform.deepseek.com/api_keys" rel="noopener noreferrer" target="_blank">DeepSeek 控制台</a>撤销密钥。</li>
+<li><strong>旧版密钥</strong>。若升级时加密失败，原密钥可能仍以明文保存在本机，AI 翻译会关闭。请按提示清除或更换密钥。</li>
+<li><strong>缓存与删除</strong>。选文、查询结果、译文和朗读音频仅在内存中暂存，开口兔不建立持久的选文历史。关闭 AI 朗读不会自动删除缓存的模型。卸载扩展可移除本机扩展数据。同步数据及第三方已保存的数据需通过相应服务管理。</li>
+</ul>
+<h2>4. 数据使用承诺</h2>
+<p>开口兔仅为朗读、查词和翻译处理必要信息。鼠标位置、键盘选区和滚动事件仅在本机用于触发功能和定位提示，不记录操作轨迹。</p>
+<ul>
+<li>不收集浏览历史、网站 Cookie 或密码框内容。</li>
+<li>不向上述服务发送网页地址或选区以外的正文。</li>
+<li>开发者不通过自有服务器收集或保存你的选文及密钥，也不人工查看这些内容。</li>
+<li>不出售用户数据，也不将其用于广告、用户画像、信用评估或放贷。</li>
+</ul>
+<p>开口兔对用户数据的使用和传输，包括从 Google API 获取的信息，均遵守 Chrome 应用商店用户数据政策及其<a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener noreferrer" target="_blank">限定用途要求</a>。</p>
+<h2>5. 联系我们</h2>
+<p>如有隐私问题，请使用 Chrome 应用商店商品页上的开发者联系方式，或通过 <a href="https://x.com/JonyChen95" rel="noopener noreferrer" target="_blank">Jony 的 X 主页</a>联系我们。请勿发送密钥或敏感原文。</p>
 </section>
   <section id="en" lang="en">
     <h1>Privacy Policy</h1>
     <p>Last updated December 19, 2026</p>
-<p>开口兔 (Kaikoutu) helps you listen to and understand English you select on web pages. A new installation stays off until you accept the welcome notice and enter the menu. Turn off automatic reading at any time to stop selection-based reading, lookup and translation on web pages.</p>
-<h2>When text leaves your device</h2>
+<p>This policy explains how Kaikoutu handles your information and how you can manage it. Automatic reading is off when you first install the extension. Accept the welcome notice to enable it. You can turn it off at any time.</p>
+<h2>1. How we process your information</h2>
 <ul>
-<li><strong>Selecting English</strong>. The extension identifies your selection, locates words and highlights reading progress locally. When AI reading is off, the extension uses Chrome text-to-speech. You can choose a local or online voice. If you have not chosen a voice or your choice is unavailable, the extension selects one automatically. If an online voice is used, its provider may receive the text it reads.</li>
-<li><strong>Hovering over a selected word</strong>. The extension sends that word to Youdao (<code>dict.youdao.com</code>) for pronunciation and meaning. If necessary, it requests missing pronunciation from Free Dictionary API (<code>api.dictionaryapi.dev</code>) or a definition from the default translation services below. These lookups work the same way with AI translation enabled.</li>
-<li><strong>Clicking Translate</strong>. By default, the extension sends the selected English text line by line to Google (<code>translate.googleapis.com</code>). If a request fails, it may try MyMemory (<code>api.mymemory.translated.net</code>), then Youdao (<code>dict.youdao.com</code>). Some services process only short passages.</li>
-<li><strong>Optional AI translation</strong>. This is off by default. Testing sends your API key and a fixed “Hi” message to DeepSeek (<code>api.deepseek.com</code>) without any page content. Once enabled, only clicking Translate sends the selection, translation instructions and your authentication key to DeepSeek. Failed requests are never forwarded to the default translation services.</li>
-<li><strong>Optional AI reading</strong>. This is off by default. When you turn it on, the extension downloads the Kokoro model and related files as needed from Hugging Face (<code>huggingface.co</code> and its <code>*.hf.co</code> download hosts) and caches them on your device. If a download fails, the extension may use the mirror at <code>hf-mirror.com</code>. Download requests do not include your selection. Kokoro synthesizes speech for individual English words, sentences and paragraphs on your device without sending the selected text to the model provider. If Kokoro cannot continue because of a model loading, synthesis or playback error, the extension automatically switches to Chrome text-to-speech and resumes at the affected segment. If an online voice is used, its provider may receive the text read from that point on.</li>
+<li><strong>Text-to-speech</strong>. Kaikoutu identifies selected English text on your device. If an online system voice is used, including one selected automatically, its provider may receive the text being read.</li>
+<li><strong>Word lookup</strong>. Hovering over a selected word sends that word to dictionary or translation services for pronunciation and meaning. Enabling AI translation does not change these lookups.</li>
+<li><strong>Translation</strong>. Clicking Translate sends your selection to the default translation services. With AI translation enabled, clicking Translate sends your selection, translation instructions and API key to DeepSeek instead. If the request fails, Kaikoutu does not forward your selection to the default services.</li>
+<li><strong>AI reading</strong>. This feature is off by default. When enabled, Kaikoutu downloads and caches speech models as needed to read individual English words, sentences and paragraphs on your device. Downloads do not include your selection. Local speech synthesis does not send it to the model provider. If AI reading becomes unavailable, Kaikoutu automatically switches to system speech. An online voice provider may then receive the text starting with the affected segment.</li>
 </ul>
-<p>The extension uses pointer positions, keyboard selections and scrolling events locally to trigger reading and lookup and to position the controls. It does not log these interactions, collect browsing history, website cookies or password fields, or attach the page URL or surrounding page text to these requests. Avoid selecting or submitting sensitive material.</p>
-<p>The extension contacts these APIs directly over HTTPS. Providers receive connection details such as your IP address and may log requests or use service partners under their own policies. For example, <a href="https://mymemory.translated.net/terms-and-conditions" rel="noopener noreferrer" target="_blank">MyMemory’s terms</a> describe long-term retention of submitted segments. Deleting local data does not erase third-party records. External websites apply their own policies when you open a link.</p>
-<h2>Storage and deletion</h2>
+<h2>2. Third-party services</h2>
 <ul>
-<li><strong>Settings</strong>. The main switch, voice, rate, volume and other preferences use <code>chrome.storage.sync</code> and may sync across devices when Chrome Sync is on. Local storage is used if sync storage is unavailable. Welcome confirmation and both AI toggles stay on this device.</li>
-<li><strong>API key</strong>. A new key is saved only after a successful test. The extension stores AES-GCM ciphertext in <code>chrome.storage.local</code>, restricted to trusted extension contexts (<code>TRUSTED_CONTEXTS</code>). A non-exportable encryption key resides in the extension’s local IndexedDB. The API key is never synced or shared with web pages or content scripts. The extension tries to encrypt legacy keys on upgrade. If this fails, the old key remains in local storage in plain text and AI translation is disabled. Please follow the prompt to replace or clear it. Switching off AI translation retains the key. Replace or clear it under AI translation. Revoke it separately in the <a href="https://platform.deepseek.com/api_keys" rel="noopener noreferrer" target="_blank">DeepSeek console</a>.</li>
-<li><strong>Caches</strong>. The current selection, recent lookups, translations and generated audio clips may remain in memory until their page or extension context closes. The extension keeps no persistent selection history. Model files remain in the browser cache after AI reading is switched off. Uninstalling removes local extension data. Chrome manages synced settings separately.</li>
+<li><strong>Browser or system speech providers</strong> provide online reading.</li>
+<li><strong>Youdao and Free Dictionary API</strong> provide word lookups.</li>
+<li><strong>Google, MyMemory and Youdao</strong> provide default translations and supplementary definitions.</li>
+<li><strong>DeepSeek</strong> provides optional AI translation and API key verification.</li>
+<li><strong>Hugging Face and HF Mirror</strong> provide speech model downloads.</li>
 </ul>
-<h2>Limited Use and contact</h2>
-<p>Kaikoutu uses and transfers data, including information received from Google APIs, in accordance with the Chrome Web Store User Data Policy and its <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener noreferrer" target="_blank">Limited Use requirements</a>. Processing and transfers are limited to the reading features described above. The developer operates no backend to receive this data and does not collect, retain, manually review or sell your selections or API keys, or use them for advertising, profiling, credit assessment or lending.</p>
-<p>For privacy questions, use the developer contact on the Chrome Web Store listing or <a href="https://x.com/JonyChen95" rel="noopener noreferrer" target="_blank">Jony’s X profile</a>. Please leave API keys and sensitive source text out of your message.</p>
+<p>These services may receive connection details such as your IP address and handle or retain data under their own policies. For example, <a href="https://mymemory.translated.net/terms-and-conditions" rel="noopener noreferrer" target="_blank">MyMemory’s terms</a> describe long-term retention of submitted text. Avoid selecting or submitting sensitive, confidential or private information.</p>
+<h2>3. Storage and controls</h2>
+<ul>
+<li><strong>Preferences</strong>. Chrome may sync automatic reading, voice, speed and volume settings across devices. Welcome confirmation and AI feature switches stay on this device.</li>
+<li><strong>API keys</strong>. Verification sends your key and a test message to DeepSeek without webpage content. Newly verified keys are encrypted on your device and never synced or shared with webpages. Turning off AI translation keeps your key. Replace or remove it in AI translation settings, or revoke it in the <a href="https://platform.deepseek.com/api_keys" rel="noopener noreferrer" target="_blank">DeepSeek console</a>.</li>
+<li><strong>Older keys</strong>. If encryption fails during an upgrade, your existing key may remain on your device in plain text and AI translation will be disabled. Follow the instructions to remove or replace the key.</li>
+<li><strong>Caching and deletion</strong>. Selected text, lookup results, translations and audio clips are held temporarily in memory. Kaikoutu keeps no persistent selection history. Turning off AI reading does not delete cached models. Uninstalling removes local extension data. Manage synced data and records held by third parties through the relevant services.</li>
+</ul>
+<h2>4. Our data commitments</h2>
+<p>Kaikoutu processes only what it needs for reading, lookup and translation. Pointer positions, keyboard selections and scrolling are used locally to trigger features and position controls. We do not log these interactions.</p>
+<ul>
+<li>We do not collect browsing history, website cookies or password field contents.</li>
+<li>We do not send webpage URLs or surrounding page text to the services above.</li>
+<li>The developer does not collect or store your selections or API keys on its own servers or manually review them.</li>
+<li>We do not sell user data or use it for advertising, profiling, credit assessment or lending.</li>
+</ul>
+<p>Kaikoutu’s use and transfer of user data, including information received from Google APIs, complies with the Chrome Web Store User Data Policy, including its <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use" rel="noopener noreferrer" target="_blank">Limited Use requirements</a>.</p>
+<h2>5. Contact</h2>
+<p>For privacy questions, use the developer contact on the Chrome Web Store listing or <a href="https://x.com/JonyChen95" rel="noopener noreferrer" target="_blank">Jony’s X profile</a>. Please do not send API keys or sensitive text.</p>
 </section>
 </main>
 <script src="../language.js"></script>
