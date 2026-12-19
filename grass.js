@@ -5,14 +5,8 @@ async function drawReaderGrass() {
   const canvas = reader.querySelector('#grass');
   const play = reader.querySelector('#play');
   const mascot = document.querySelector('.mascot');
-  // Keep the original coordinate system and reserve more than half the
-  // longest stroke (56px) on each side, including during pointer gusts.
+  const p = grassSettings;
   const { width, height } = canvas;
-  const bleed = 32;
-  canvas.width = width + bleed * 2;
-  canvas.height = height + bleed * 2;
-  canvas.style.width = canvas.width / width * 100 + '%';
-  canvas.style.height = canvas.height / height * 100 + '%';
   const bubble = new Image();
   bubble.src = 'art/welcome-bubble.svg';
   const sprite = reader.querySelector('.controls use').href.baseVal.split('#')[0];
@@ -38,9 +32,9 @@ async function drawReaderGrass() {
   function fineStrokes(output, bend) {
     for (const { top, bottom } of rows) {
       const middle = (top + bottom) / 2;
-      for (let x = 0; x < width; x += 4) {
-        const offset = 4 * bend(x, middle);
-        output.drawImage(detail, x, top, 4, bottom - top, x, top + offset, 4, bottom - top);
+      for (let x = 0; x < width; x += p.strip) {
+        const offset = p.textBend * bend(x, middle);
+        output.drawImage(detail, x, top, p.strip, bottom - top, x, top + offset, p.strip, bottom - top);
       }
     }
   }
@@ -87,7 +81,7 @@ async function drawReaderGrass() {
     ctx.resetTransform();
     ctx.clearRect(0, 0, width, height);
     ctx.scale(width / bounds.width, height / bounds.height);
-    ctx.fillStyle = ctx.strokeStyle = '#ffffea';
+    ctx.fillStyle = ctx.strokeStyle = p.textColor;
     pen.clearRect(0, 0, width, height);
     rows.length = 0;
     for (const el of reader.querySelectorAll('#sentence, #meaning, .controls, #error')) {
@@ -110,7 +104,7 @@ async function drawReaderGrass() {
       const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       ctx.save();
       while (walker.nextNode()) {
-        ctx.fillStyle = play.contains(walker.currentNode) ? getComputedStyle(play).color : '#ffffea';
+        ctx.fillStyle = play.contains(walker.currentNode) ? getComputedStyle(play).color : p.textColor;
         text(walker.currentNode, bounds);
       }
       ctx.restore();
@@ -120,9 +114,9 @@ async function drawReaderGrass() {
       if (el.classList.contains('controls')) {
         const scale = height / bounds.height;
         pen.save();
-        pen.shadowColor = 'rgba(5, 48, 20, .50)';
-        pen.shadowBlur = 6 * scale;
-        pen.shadowOffsetY = scale;
+        pen.shadowColor = `rgba(5, 48, 20, ${p.buttonShadow})`;
+        pen.shadowBlur = p.blur * scale;
+        pen.shadowOffsetY = p.offsetY * scale;
         pen.drawImage(mask, 0, top, width, bottom - top, 0, top, width, bottom - top);
         pen.restore();
       }
@@ -144,27 +138,39 @@ async function drawReaderGrass() {
     pen.drawImage(mask, 0, 0);
     const alpha = ctx.getImageData(0, 0, width, height).data;
     return (x, y) => x >= 0 && x < width && y >= 0 && y < height
-      && alpha[4 * (Math.floor(y) * width + Math.floor(x)) + 3] >= 128;
+      && alpha[4 * (Math.floor(y) * width + Math.floor(x)) + 3] >= p.textThreshold;
   }
 
   const buffer = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
   // The popup is cropped by its window. Here only blade centres follow
   // the rounded silhouette, with the original speech tail below it.
-  buffer.drawImage(bubble, -68, -316, 856, 668.084);
-  buffer.globalCompositeOperation = 'destination-in';
-  buffer.beginPath();
-  buffer.roundRect(0, 0, width, 304, 72);
-  buffer.rect(288, 300, 144, height - 300);
-  buffer.fill();
+  function prepareMask() {
+    // Allow the longest stroke to turn in any direction without clipping.
+    const bleed = Math.ceil(Math.hypot(p.length + p.lengthSpread, p.thickness + p.thicknessSpread) / 2) + 3;
+    canvas.width = width + bleed * 2;
+    canvas.height = height + bleed * 2;
+    canvas.style.width = canvas.width / width * 100 + '%';
+    canvas.style.height = canvas.height / height * 100 + '%';
+    buffer.clearRect(0, 0, width, height);
+    buffer.save();
+    buffer.drawImage(bubble, -68, -316, 856, 668.084);
+    buffer.globalCompositeOperation = 'destination-in';
+    buffer.beginPath();
+    buffer.roundRect(0, 0, width, 304, p.corner);
+    buffer.rect(288, 300, 144, height - 300);
+    buffer.fill();
+    buffer.restore();
+    return bleed;
+  }
   // Measure the stationary SVG viewport independently of the moving face.
   function tailCenter() {
     const box = reader.getBoundingClientRect();
     const rabbit = mascot.getBoundingClientRect();
     return (rabbit.left + rabbit.width / 2 - box.left) * width / box.width;
   }
-  const refresh = renderWelcomeGrass(canvas, buffer, lettering(), {
-    target: reader, detail: fineStrokes, bleed, tailCenter
-  });
+
+  const options = { target: reader, detail: fineStrokes, bleed: prepareMask(), tailCenter };
+  const refresh = renderWelcomeGrass(canvas, buffer, lettering(), options);
   reader.classList.add('grass-ready');
   let pending;
   function update() {
@@ -181,5 +187,9 @@ async function drawReaderGrass() {
   for (const event of ['pointerenter', 'pointerleave', 'focus', 'blur']) {
     for (const button of reader.querySelectorAll('button')) button.addEventListener(event, update);
   }
+  return () => {
+    options.bleed = prepareMask();
+    refresh.rebuild(lettering());
+  };
 }
-drawReaderGrass().catch(console.error);
+const readerGrassReady = drawReaderGrass().catch(console.error);
